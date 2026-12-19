@@ -1,8 +1,10 @@
 export function scorePredictions(predictions, matches) {
  const byId = new Map(matches.map(m => [String(m.id),m]));
+ if(byId.size!==matches.length) throw new Error('Calendario con partite duplicate');
  const seen = new Set();
  let correct=0, pending=0;
  for(const p of predictions){
+ if(!p || p.id==null) throw new Error('Pronostico non valido');
  const id=String(p.id);
  if(seen.has(id)) throw new Error('Partita duplicata');
  seen.add(id);
@@ -17,7 +19,7 @@ export function scorePredictions(predictions, matches) {
  return {correct,pending,total:predictions.length};
 }
 export function evaluateJolly(id,matches){
- if(!matches.length||matches.some(m=>!m.final||m.homeScore==null||m.awayScore==null))return null;
+ if(!matches.length||matches.some(m=>!m.final||m.homeScore==null||m.awayScore==null||!Number.isInteger(Number(m.homeScore))||!Number.isInteger(Number(m.awayScore))||Number(m.homeScore)<0||Number(m.awayScore)<0))return null;
  const totals=matches.map(m=>({id:String(m.id),goals:Number(m.homeScore)+Number(m.awayScore)}));
  return totals.some(m=>m.id===String(id)&&m.goals===Math.max(...totals.map(t=>t.goals)));
 }
