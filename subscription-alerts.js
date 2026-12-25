@@ -2,12 +2,27 @@
 (() => {
   'use strict';
   const client=typeof supabaseClient!=='undefined'?supabaseClient:null;
-  if(!client)return;
+  const adminSection=document.getElementById('admin');
+  const chatToggle=document.getElementById('liveChatToggle');
+  const chatBox=chatToggle?.parentElement;
+  const chatPanel=document.getElementById('liveChatPanel');
+  // Never leave administration controls floating above public pages.
+  if(chatBox)chatBox.hidden=true;
+  if(!client||!adminSection)return;
+  const toolbar=document.createElement('div');
+  toolbar.id='se-admin-notification-controls';
+  toolbar.style.cssText='display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:12px 0 20px;max-width:100%;';
+  const heading=adminSection.querySelector('h2');
+  if(heading)heading.after(toolbar);else adminSection.prepend(toolbar);
+  if(chatBox){
+    chatBox.style.cssText='position:static;max-width:100%;font:16px sans-serif;';
+    if(chatPanel)chatPanel.style.maxWidth='100%';
+  }
   const panel=document.createElement('aside');
   panel.id='se-subscription-alert';
   panel.hidden=true;
   panel.setAttribute('aria-label','Avvisi abbonamenti amministratore');
-  panel.style.cssText='position:fixed;left:12px;bottom:12px;z-index:100003;max-width:min(65vw,310px);background:#161616;color:white;padding:8px;border:1px solid #d4af37;border-radius:10px;box-shadow:0 3px 14px #0008;';
+  panel.style.cssText='position:static;max-width:min(100%,310px);background:#161616;color:white;padding:8px;border:1px solid #d4af37;border-radius:10px;box-shadow:0 3px 14px #0008;';
   const bell=document.createElement('button');
   bell.type='button';bell.textContent='🔔';
   bell.style.cssText='display:block;width:100%;min-width:44px;min-height:44px;padding:8px;background:#333;color:#fff;border:1px solid #777;border-radius:7px;font-size:18px;line-height:1.2;';
@@ -45,7 +60,8 @@
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&administrator&&!details.hidden)setExpanded(false);
   });
-  document.body.append(panel);
+  toolbar.append(panel);
+  if(chatBox)toolbar.append(chatBox);
   const adminList=()=>document.getElementById('adminSubscriptionList');
   const load=()=>document.getElementById('loadSubscriptions');
   let activeUser=null,administrator=false,busy=false,generation=0,lastIds=null,lastCount=null,context=null,soundEnabled=false;
@@ -94,7 +110,7 @@
     }catch{soundEnabled=false;audioLabel();information.textContent='Suono non disponibile; l’avviso visivo rimane attivo.';}
   });
   function reset(){
-    administrator=false;activeUser=null;lastIds=null;lastCount=null;soundEnabled=false;panel.hidden=true;setExpanded(false);bell.textContent='🔔';bell.style.background='#333';audioLabel();
+    administrator=false;activeUser=null;lastIds=null;lastCount=null;soundEnabled=false;panel.hidden=true;if(chatBox)chatBox.hidden=true;if(chatPanel)chatPanel.hidden=true;setExpanded(false);bell.textContent='🔔';bell.style.background='#333';audioLabel();
     const link=document.getElementById('adminLink');if(link)link.textContent='Amministratore';
   }
   function refreshList(){
@@ -109,7 +125,7 @@
       if(token!==generation)return;
       if(authError||!auth?.user||auth.user.app_metadata?.role!=='admin'){reset();return;}
       if(activeUser!==auth.user.id){lastIds=null;lastCount=null;soundEnabled=false;activeUser=auth.user.id;setExpanded(false);}
-      administrator=true;panel.hidden=false;audioLabel();
+      administrator=true;panel.hidden=false;if(chatBox)chatBox.hidden=false;audioLabel();
       const {data,count,error}=await client.from('subscriptions').select('id,created_at',{count:'exact'}).eq('status','pending').order('created_at',{ascending:false}).limit(100);
       if(token!==generation||!administrator)return;
       if(error)throw error;
@@ -132,7 +148,7 @@
     if(!administrator)return;
     window.go?.('admin');refreshList();poll();
   });
-  window.addEventListener('hashchange',()=>{if(administrator&&location.hash==='#admin'){refreshList();poll();}});
+  window.addEventListener('hashchange',()=>{if(location.hash!=='#admin'){setExpanded(false);if(chatPanel)chatPanel.hidden=true;}else if(administrator){refreshList();poll();}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true);});
   window.addEventListener('online',()=>poll(true));
   window.addEventListener('se-subscriptions-updated',()=>poll());
