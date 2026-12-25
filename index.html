@@ -129,7 +129,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 
 <section id="subscriptions">
-<h2>ABBONAMENTI</h2><p class="notice">Iscrizione gratuita disponibile. I pagamenti degli abbonamenti avvengono tramite bunq; attivazione manuale dopo verifica del pagamento. Nessun rinnovo automatico.</p>
+<h2>ABBONAMENTI</h2><p class="notice">Iscrizione gratuita disponibile. I crediti acquistati sono inclusi negli abbonamenti e vengono accreditati automaticamente dopo la verifica del pagamento reale. Nessun rinnovo automatico.</p>
 <div class="grid">
 
 <div class="card">
@@ -138,31 +138,34 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p>Iscrizione gratuita</p>
 </div>
 <div class="card"><h3>SETTIMANALE</h3><p class="price">€10</p><p>10 crediti</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a></div>
-<div class="card"><h3>MENSILE</h3><p class="price">€29,99</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
+<div class="card"><h3>MENSILE</h3><p class="price">€29,99</p><p>30 crediti</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
 </div>
 
 <div class="card">
 <h3>TRIMESTRALE</h3>
 <p class="price">€59,99</p>
+<p>60 crediti</p>
 <a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
 </div>
 
 <div class="card">
 <h3>SEMESTRALE</h3>
 <p class="price">€79,99</p>
+<p>80 crediti</p>
 <a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
 </div>
 
 <div class="card">
 <h3>ANNUALE</h3>
 <p class="price">€249</p>
-<p>Crediti inclusi, senza vacanza</p>
+<p>250 crediti, senza vacanza</p>
 <a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
 </div>
 
 <div class="card">
 <h3>PREMIUM</h3>
 <p class="price">€499</p>
+<p>30 crediti</p>
 <p>3 giorni di vacanza per 2 persone</p>
 <p>1 ora mensile di chat privata</p>
 <a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
@@ -171,6 +174,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <div class="card">
 <h3>PLATINUM</h3>
 <p class="price">€999</p>
+<p>100 crediti</p>
 <p>Tutti i vantaggi Premium</p>
 <p>Una settimana a Cipro per 2 persone</p>
 <p>Nissi Bliss Luxury Villa</p>
@@ -198,8 +202,8 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p class="price" id="won_credits">—</p>
 </div>
 </div>
-<p class="notice">Acquisto crediti per servizi di consulenza: 1 € = 1 credito. Accredito manuale dopo verifica del pagamento. I concorsi non sono ancora attivi.</p>
-<a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ACQUISTA CREDITI</a><button type="button" disabled>RICHIEDI CONVERSIONE</button>
+<p class="notice">I crediti acquistati sono inclusi negli abbonamenti e vengono accreditati dopo la conferma del pagamento. I concorsi non sono ancora attivi.</p>
+<a href="#subscriptions" class="payment-link">SCEGLI UN ABBONAMENTO</a><button type="button" disabled>RICHIEDI CONVERSIONE</button>
 </section>
 
 <section id="community" data-protected hidden>
@@ -500,8 +504,10 @@ const {data:existing,error:readError}=await supabaseClient.from('subscriptions')
 if(readError)throw readError;
 let id=existing?.[0]?.id;
 if(!id){const {data:request,error:insertError}=await supabaseClient.from('subscriptions').insert({user_id:data.user.id,plan}).select('id').single();if(insertError)throw insertError;id=request.id;}
-status.textContent='Richiesta in attesa di pagamento e approvazione. Riferimento: '+id;
-const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='PROSEGUI AL PAGAMENTO BUNQ';status.append(document.createElement('br'),link);
+const orderCode='SE-'+id;
+status.textContent='Richiesta registrata — pagamento da verificare. Inserisci nella descrizione del pagamento il codice: '+orderCode;
+const copy=document.createElement('button');copy.type='button';copy.textContent='COPIA CODICE';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(orderCode);copy.textContent='CODICE COPIATO';}catch{copy.textContent='COPIA IL CODICE MOSTRATO SOPRA';}});
+const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='PROSEGUI AL PAGAMENTO BUNQ';status.append(document.createElement('br'),copy,document.createElement('br'),link);
 }catch(e){status.textContent='Impossibile registrare la richiesta. Riprova o contatta l’assistenza.';}finally{b.disabled=false;}
 });
 });
@@ -510,6 +516,8 @@ const link=document.createElement('a');link.href=url;link.target='_blank';link.r
 (()=>{
 const list=document.getElementById('adminSubscriptionList'), status=document.getElementById('adminSubscriptionStatus'), load=document.getElementById('loadSubscriptions');
 const labels={weekly:'Settimanale',monthly:'Mensile',quarterly:'Trimestrale',semiannual:'Semestrale',annual:'Annuale',premium:'Premium',platinum:'Platinum'};
+const pricing={weekly:'10,00',monthly:'29,99',quarterly:'59,99',semiannual:'79,99',annual:'249,00',premium:'499,00',platinum:'999,00'};
+const includedCredits={weekly:10,monthly:30,quarterly:60,semiannual:80,annual:250,premium:30,platinum:100};
 async function refresh(){
 list.replaceChildren();status.textContent='Caricamento…';
 try{
@@ -520,20 +528,20 @@ if(error)throw error;
 status.textContent=data.length?'Richieste in attesa: '+data.length:'Nessuna richiesta in attesa.';
 for(const item of data){
 const card=document.createElement('div');card.className='card';
-const p=document.createElement('p');p.textContent=(labels[item.plan]||item.plan)+' — '+new Date(item.created_at).toLocaleString('it-IT')+' — Utente: '+item.user_id+' — Richiesta: '+item.id;
-const ref=document.createElement('input');ref.placeholder='Riferimento pagamento verificato';ref.setAttribute('aria-label','Riferimento pagamento verificato');ref.maxLength=200;
+const p=document.createElement('p');p.textContent=(labels[item.plan]||item.plan)+' — Importo atteso: €'+(pricing[item.plan]||'da verificare')+' — Crediti: '+(includedCredits[item.plan]??'da verificare')+' — '+new Date(item.created_at).toLocaleString('it-IT')+' — Utente: '+item.user_id+' — Causale: SE-'+item.id;
+const ref=document.createElement('input');ref.placeholder='ID transazione bunq verificata';ref.setAttribute('aria-label','ID transazione bunq verificata');ref.maxLength=200;
 const expiry=document.createElement('input');expiry.type='date';expiry.setAttribute('aria-label','Data di scadenza concordata');
-const btn=document.createElement('button');btn.type='button';btn.textContent='ATTIVA DOPO VERIFICA';
+const btn=document.createElement('button');btn.type='button';btn.textContent='CONFERMA PAGAMENTO E ACCREDITA';
 btn.onclick=async()=>{
 if(!ref.value.trim()||!expiry.value){status.textContent='Inserisci riferimento del pagamento e data di scadenza.';return;}
 const now=new Date(), end=new Date(expiry.value+'T23:59:59');
 if(!Number.isFinite(end.getTime())||end<=now){status.textContent='Scadenza non valida.';return;}
-if(!confirm('Confermi di aver ricevuto e verificato il pagamento reale?'))return;
+if(!confirm('Confermi di aver verificato in bunq l’importo, la causale e l’ID univoco della transazione reale?'))return;
 btn.disabled=true;
 try{
-const {data,error}=await supabaseClient.from('subscriptions').update({status:'active',activated_at:now.toISOString(),expires_at:end.toISOString(),payment_reference:ref.value.trim()}).eq('id',item.id).eq('status','pending').select('id').single();
+const {data,error}=await supabaseClient.from('subscriptions').update({status:'active',activated_at:now.toISOString(),expires_at:end.toISOString(),payment_reference:ref.value.trim()}).eq('id',item.id).eq('status','pending').select('id,credits_granted_at').single();
 if(error||!data)throw error||Error('Richiesta non aggiornata');
-await refresh();status.textContent='Abbonamento attivato. '+status.textContent;
+await refresh();status.textContent=(data.credits_granted_at?'Abbonamento attivato: '+includedCredits[item.plan]+' crediti registrati. ':'Abbonamento attivato: accredito da verificare. ')+status.textContent;
 }catch(e){status.textContent='Attivazione non riuscita. Verifica riferimento e autorizzazioni.';btn.disabled=false;}
 };
 card.append(p,ref,expiry,btn);list.append(card);
