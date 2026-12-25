@@ -5,10 +5,10 @@
   if (!games) return;
   const cards = [...games.querySelectorAll('.grid > .card')];
   const types = [
-    { id: 'golden-11', name: 'GOLDEN ELEVEN', limit: 10, exact: false, jolly: false },
+    { id: 'golden-11', name: 'GOLDEN ELEVEN', limit: 10, exact: false, jolly: true },
     { id: 'magic-seven', name: 'MAGIC SEVEN', limit: 6, exact: false, jolly: true }
   ];
-  const ticketCost = (type, jolly) => type.id==='golden-11' ? (jolly ? 2 : 1) : 7;
+  const ticketCost = () => 1;
   const creditLabel = n => n+' '+(n===1?'credito':'crediti');
   const panel = document.createElement('div');
   panel.className = 'card';
@@ -54,7 +54,7 @@
       if (error) throw error;
       const rounds=(data||[]).filter(r=>Array.isArray(r.matches)&&r.matches.length===10&&r.matches.every(m=>m.id&&m.status==='scheduled'));
       const available=rounds.filter(r=>time(r.deadline)>Date.now());
-      panel.replaceChildren(make('h2',type.name),make('p',type.id==='golden-11'?'Costo: 1 credito senza Jolly, 2 crediti con Jolly.':'Costo: '+creditLabel(ticketCost(type,false))+'.'));
+      panel.replaceChildren(make('h2',type.name),make('p','Costo: 1 credito. Jolly obbligatorio.'),make('p',type.limit+' esatti: premio ordinario; '+type.limit+' esatti + Jolly: jackpot. Punteggi inferiori: nessun premio.'));
       if (rounds[0] && time(rounds[0].deadline)<=Date.now()) {
         panel.append(make('p',titleOf(rounds[0])+': iscrizioni chiuse.'));
       }
@@ -191,7 +191,7 @@
     if(!button) return;
     button.type='button';button.disabled=false;button.textContent='APRI SCHEDINA';
     button.onclick=()=>openTicket(type);
-    const price=make('p',type.id==='golden-11'?'1 credito · 2 con Jolly':creditLabel(ticketCost(type,false)));
+    const price=make('p',creditLabel(ticketCost(type,false)));
     button.before(price);
   });
 })();

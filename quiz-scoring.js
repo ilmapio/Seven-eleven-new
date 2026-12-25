@@ -25,5 +25,13 @@ export function evaluateJolly(id,matches){
 }
 export function golden11BasePrize(score){
  if(score.total!==10||score.pending!==0)return null;
- return {credits:({10:250,9:100,8:50})[score.correct]||0,ebook:score.correct===7};
+ return {credits:score.correct===10?250:0,ebook:false};
+}
+
+export function prizeTier(game, score, jollyCorrect) {
+ const required = game==='golden-11'?10:game==='magic-seven'?6:0;
+ if (!required || !score || score.total!==required) return 'none';
+ if (score.pending!==0 || typeof jollyCorrect!=='boolean') return 'pending';
+ if (score.correct!==required) return 'none';
+ return jollyCorrect?'jackpot':'ordinary';
 }
