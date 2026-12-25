@@ -140,6 +140,50 @@
       } finally {sending=false;refresh();}
     };
   }
+  async function showMyTickets() {
+    if (sending) return;
+    const token=++seq;
+    panel.hidden=false;
+    panel.replaceChildren(make('h2','I miei pronostici'),make('p','Caricamento…'));
+    scroll();
+    try {
+      const session=await supabaseClient.auth.getUser();
+      if(token!==seq) return;
+      if(session.error || !session.data?.user) {
+        const a=make('a','ACCEDI AL TUO ACCOUNT'); a.href='#account';
+        panel.replaceChildren(make('h2','I miei pronostici'),make('p','Accedi per consultare le tue schedine.'),a);
+        return;
+      }
+      const result=await supabaseClient.from('se_my_ticket_scores')
+        .select('id,game,league,season,matchday,created_at,selected_count,graded_count,correct_count,details,jolly_status,score_status')
+        .order('created_at',{ascending:false}).limit(50);
+      if(token!==seq) return;
+      if(result.error) throw result.error;
+      panel.replaceChildren(make('h2','I miei pronostici'));
+      if(!(result.data||[]).length) panel.append(make('p','Non hai ancora inviato schedine.'));
+      for(const ticket of result.data||[]) {
+        const card=make('div'); card.className='card'; card.style.marginTop='12px';
+        const type=types.find(x=>x.id===ticket.game);
+        card.append(make('h3',(type?.name||ticket.game)+' — Serie '+ticket.league+' · '+ticket.matchday+'ª giornata'));
+        card.append(make('p',ticket.score_status==='complete'?'Risultati definitivi':'Risultati in aggiornamento'));
+        card.append(make('p',ticket.correct_count+' corretti su '+ticket.graded_count+' verificati · '+ticket.selected_count+' selezionati'));
+        if(ticket.jolly_status!=='not_selected') card.append(make('p','Jolly: '+({correct:'corretto',incorrect:'non corretto',pending:'in attesa'}[ticket.jolly_status]||'in attesa')));
+        const details=make('details'); details.append(make('summary','Dettaglio pronostici'));
+        for(const m of ticket.details||[]) {
+          const hasScore=Number.isInteger(m.home_goals)&&Number.isInteger(m.away_goals);
+          details.append(make('p',(m.home_team||'Partita')+' – '+(m.away_team||'')+' | Pronostico: '+m.prediction+' | '+(hasScore?'Risultato: '+m.home_goals+'–'+m.away_goals:'In attesa del risultato')));
+        }
+        card.append(details,make('p','Ricevuta: '+ticket.id)); panel.append(card);
+      }
+    } catch {
+      if(token!==seq)return;
+      const retry=make('button','RIPROVA'); retry.type='button'; retry.onclick=showMyTickets;
+      panel.replaceChildren(make('h2','I miei pronostici'),make('p','Non è stato possibile recuperare le schedine.'),retry);
+    }
+  }
+  const history=make('button','I MIEI PRONOSTICI'); history.type='button';
+  history.style.cssText='display:block;margin:16px auto;';
+  history.onclick=showMyTickets; games.insertBefore(history,panel);
   types.forEach((type,i)=>{
     const button=cards[i]?.querySelector('button');
     if(!button) return;
