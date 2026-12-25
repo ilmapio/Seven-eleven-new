@@ -1,4 +1,4 @@
-/* Seven Eleven: non-monetary prediction slips backed by the existing fixture calendar. */
+/* Seven Eleven: prediction slips with server-side, atomic credit debits. */
 (() => {
   'use strict';
   const games = document.getElementById('games');
@@ -9,6 +9,8 @@
     { id: 'magic-seven', name: 'MAGIC SEVEN', limit: 6, exact: false, jolly: true },
     { id: 'super-3', name: 'SUPER 3', limit: 3, exact: true, jolly: true }
   ];
+  const ticketCost = (type, jolly) => type.id==='golden-11' ? (jolly ? 2 : 1) : type.id==='magic-seven' ? 7 : 3;
+  const creditLabel = n => n+' '+(n===1?'credito':'crediti');
   const panel = document.createElement('div');
   panel.className = 'card';
   panel.id = 'se-ticket-panel';
@@ -47,7 +49,7 @@
       if (error) throw error;
       const rounds=(data||[]).filter(r=>Array.isArray(r.matches)&&r.matches.length===10&&r.matches.every(m=>m.id&&m.status==='scheduled'));
       const available=rounds.filter(r=>time(r.deadline)>Date.now());
-      panel.replaceChildren(make('h2',type.name),make('p','Pronostici senza crediti o premi monetari.'));
+      panel.replaceChildren(make('h2',type.name),make('p',type.id==='golden-11'?'Costo: 1 credito senza Jolly, 2 crediti con Jolly.':'Costo: '+creditLabel(ticketCost(type,false))+'.'));
       if (rounds[0] && time(rounds[0].deadline)<=Date.now()) {
         panel.append(make('p',titleOf(rounds[0])+': iscrizioni chiuse.'));
       }
@@ -110,6 +112,7 @@
     const refresh=()=>{
       const n=count();
       counter.textContent=n+' / '+type.limit+' pronostici selezionati';
+      submit.textContent='INVIA SCHEDINA · '+creditLabel(ticketCost(type,!!jolly.value));
       submit.disabled=sending||n!==type.limit||(type.jolly&&!jolly.value)||time(round.deadline)<=Date.now();
       fields.forEach(({select})=>{select.disabled=sending||(!select.value&&n>=type.limit);});
       jolly.disabled=sending; choose.disabled=sending;
@@ -134,7 +137,8 @@
           throw error;
         }
         if(!data?.id) throw Error('Ricevuta mancante');
-        status.textContent='Schedina registrata. Ricevuta: '+data.id+'. Nessun credito addebitato.';
+        status.textContent='Schedina registrata. Costo addebitato: '+creditLabel(ticketCost(type,!!jolly.value))+'. Ricevuta: '+data.id+'.';
+        if(typeof loadWallet==='function') { try { await loadWallet({user:auth.user}); } catch (_) { /* Receipt remains valid; refresh wallet on next account visit. */ } }
       } catch {
         status.textContent='Invio non confermato. Riprova: non verrà registrato un duplicato.';
       } finally {sending=false;refresh();}
@@ -145,5 +149,7 @@
     if(!button) return;
     button.type='button';button.disabled=false;button.textContent='APRI SCHEDINA';
     button.onclick=()=>openTicket(type);
+    const price=make('p',type.id==='golden-11'?'1 credito · 2 con Jolly':creditLabel(ticketCost(type,false)));
+    button.before(price);
   });
 })();
