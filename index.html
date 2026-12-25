@@ -237,7 +237,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </section>
 
-<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><h3>Richieste di abbonamento</h3><div id="se-push-settings" class="card" hidden><h3>Notifiche push sul telefono</h3><p>Attiva le notifiche su questo dispositivo per ricevere le richieste anche quando il sito è chiuso.</p><button type="button" id="se-push-enable">ATTIVA NOTIFICHE PUSH</button><button type="button" id="se-push-test" hidden>INVIA NOTIFICA DI PROVA</button><button type="button" id="se-push-disable" hidden>DISATTIVA SU QUESTO DISPOSITIVO</button><p id="se-push-status" role="status" aria-live="polite"></p></div><p>Le richieste vengono controllate automaticamente. Conferma solo dopo aver verificato il pagamento reale; non accreditare una seconda volta dal portafoglio.</p><button type="button" id="loadSubscriptions">AGGIORNA RICHIESTE</button><p id="adminSubscriptionStatus" role="status"></p><div id="adminSubscriptionList"></div><h3>Accrediti acquistati per consulenza</h3><button type="button" id="loadCreditWallets">CARICA PORTAFOGLI</button><form id="manualCreditForm"><label for="creditUser">Utente</label><select id="creditUser" required></select><label for="creditAmount">Importo ricevuto in euro (minimo 5)</label><input id="creditAmount" type="number" min="5" step="1" required><label for="creditReference">Riferimento univoco del pagamento</label><input id="creditReference" maxlength="200" required><button type="submit">ACCREDITA DOPO VERIFICA</button></form><p id="manualCreditStatus" role="status"></p><h3>Donazioni ricevute</h3><form id="confirmedDonationForm"><label for="donationAmount">Importo ricevuto (€)</label><input id="donationAmount" type="number" min="1.00" step="0.01" required><label for="donationBeneficiary">Ente destinatario</label><select id="donationBeneficiary" required><option value="">Seleziona</option><option>Fondazione Umberto Veronesi</option><option>Fondazione Stefano Borgonovo</option><option>Associazione Bruno Beatrice</option><option>EMERGENCY</option><option>UNICEF</option></select><label for="donationReference">Riferimento pagamento verificato</label><input id="donationReference" maxlength="200" required><button type="submit">REGISTRA DONAZIONE CONFERMATA</button></form><p id="adminDonationStatus" role="status"></p><button onclick="go('community')">COMMUNITY</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
+<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><h3>Richieste di abbonamento</h3><div id="se-push-settings" class="card" hidden><h3>Notifiche push sul telefono</h3><p>Attiva le notifiche su questo dispositivo per ricevere le richieste anche quando il sito è chiuso.</p><button type="button" id="se-push-enable">ATTIVA NOTIFICHE PUSH</button><button type="button" id="se-push-test" hidden>INVIA NOTIFICA DI PROVA</button><button type="button" id="se-push-disable" hidden>DISATTIVA SU QUESTO DISPOSITIVO</button><p id="se-push-status" role="status" aria-live="polite"></p></div><p>Le richieste vengono controllate automaticamente. Conferma solo dopo aver verificato il pagamento reale; non accreditare una seconda volta dal portafoglio.</p><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" id="loadSubscriptions">AGGIORNA RICHIESTE</button><button type="button" id="confirmedSubscriptions">RICHIESTE CONFERMATE</button><button type="button" id="cancelSubscription" disabled style="background:#a51d24;color:#fff">ANNULLA RICHIESTA SELEZIONATA</button></div><p id="subscriptionReceipt" role="alert" aria-live="assertive" style="font-weight:bold"></p><p id="adminSubscriptionStatus" role="status" aria-live="polite"></p><div id="adminSubscriptionList"></div><h3>Accrediti acquistati per consulenza</h3><button type="button" id="loadCreditWallets">CARICA PORTAFOGLI</button><form id="manualCreditForm"><label for="creditUser">Utente</label><select id="creditUser" required></select><label for="creditAmount">Importo ricevuto in euro (minimo 5)</label><input id="creditAmount" type="number" min="5" step="1" required><label for="creditReference">Riferimento univoco del pagamento</label><input id="creditReference" maxlength="200" required><button type="submit">ACCREDITA DOPO VERIFICA</button></form><p id="manualCreditStatus" role="status"></p><h3>Donazioni ricevute</h3><form id="confirmedDonationForm"><label for="donationAmount">Importo ricevuto (€)</label><input id="donationAmount" type="number" min="1.00" step="0.01" required><label for="donationBeneficiary">Ente destinatario</label><select id="donationBeneficiary" required><option value="">Seleziona</option><option>Fondazione Umberto Veronesi</option><option>Fondazione Stefano Borgonovo</option><option>Associazione Bruno Beatrice</option><option>EMERGENCY</option><option>UNICEF</option></select><label for="donationReference">Riferimento pagamento verificato</label><input id="donationReference" maxlength="200" required><button type="submit">REGISTRA DONAZIONE CONFERMATA</button></form><p id="adminDonationStatus" role="status"></p><button onclick="go('community')">COMMUNITY</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
 <section id="referFriend"><h2>PORTA UN AMICO</h2><div class="card"><p>Se ti piace il nostro sito, invita i tuoi amici e condividi con loro la passione per il calcio e la solidarietà.</p><p>Il progetto prevede 3 crediti omaggio per il tuo amico alla prima registrazione gratuita e 10 crediti bonus non convertibili per te dopo la conferma del suo primo abbonamento.</p><p>Utilizza il tuo link personale per invitare amici e parenti a entrare nella community SEVEN ELEVEN.</p><p><strong>Più siamo, più possiamo aiutare.</strong></p><button type="button" id="personalInvite">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p></div></section>
 
 <section id="quiz"><h2>QUIZ – Divertirsi per aiutare</h2><div class="card"><p>I nostri quiz nascono per farvi divertire e vivere il calcio in modo diverso, riportandovi alle emozioni degli anni Ottanta e alla tradizione della vecchia schedina del Totocalcio.</p><p>Un modo per mettere alla prova la vostra conoscenza del calcio, condividere la vostra passione e contribuire a una causa importante.</p><p>Tutti i proventi saranno devoluti integralmente in beneficenza.</p><p>Il progetto prevede la possibilità di ottenere crediti da destinare a donazioni per aiutare le persone in difficoltà, oltre a premi come vacanze al mare, omaggi e regali a sorpresa, secondo il regolamento delle iniziative.</p><p>Inoltre, proponiamo qualcosa di assolutamente originale: i Testa a Testa (Head to Head) e i Doppi Incrociati (Team Challenge), pensati per misurarvi con i vostri amici e parenti, individualmente o in coppia, condividendo la passione per il calcio e lo spirito della competizione.</p><p class="notice">Le sfide non sono ancora attive.</p><p><strong>Divertirsi, condividere la passione per il calcio e aiutare chi ne ha bisogno.</strong></p><button onclick="go('games')">SCOPRI LE SFIDE</button></div></section>
@@ -508,49 +508,128 @@ const link=document.createElement('a');link.href=url;link.target='_blank';link.r
 </script>
 <script>
 (()=>{
-const list=document.getElementById('adminSubscriptionList'), status=document.getElementById('adminSubscriptionStatus'), load=document.getElementById('loadSubscriptions');
+'use strict';
+const list=document.getElementById('adminSubscriptionList'),status=document.getElementById('adminSubscriptionStatus'),load=document.getElementById('loadSubscriptions');
+const history=document.getElementById('confirmedSubscriptions'),cancel=document.getElementById('cancelSubscription'),receipt=document.getElementById('subscriptionReceipt');
 const labels={daily:'Giornaliero',weekly:'Settimanale',monthly:'Mensile',quarterly:'Trimestrale',semiannual:'Semestrale',annual:'Annuale',premium:'Premium',platinum:'Platinum'};
 const pricing={daily:'10,00',weekly:'10,00',monthly:'30,00',quarterly:'60,00',semiannual:'80,00',annual:'250,00',premium:'500,00',platinum:'1000,00'};
 const includedCredits={daily:10,weekly:10,monthly:30,quarterly:60,semiannual:80,annual:250,premium:30,platinum:100};
-let subscriptionRefreshSeq=0;
+let view='pending',selected=null,busy=false,seq=0,sessionUser=null;
+const drafts=new Map(),items=new Map();
+const fmt=t=>t?new Date(t).toLocaleString('it-IT'):'—';
+const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n;};
+function announce(message,ok=false){receipt.textContent=message;receipt.style.color=ok?'#89e49d':'#ffb4a9';}
+function controls(){
+ load.disabled=history.disabled=busy;
+ cancel.disabled=busy||view!=='pending'||!selected||!items.has(selected);
+ load.setAttribute('aria-pressed',String(view==='pending'));
+ history.setAttribute('aria-pressed',String(view==='confirmed'));
+ for(const b of list.querySelectorAll('button,input'))b.disabled=busy;
+}
+async function admin(){
+ const {data,error}=await supabaseClient.auth.getUser();
+ if(error||data?.user?.app_metadata?.role!=='admin')throw Error('Accesso amministratore non verificato');
+}
+function draftDate(plan){
+ const d=new Date();const months={monthly:1,quarterly:3,semiannual:6,annual:12,platinum:12};
+ if(plan==='weekly'){d.setDate(d.getDate()+7);}
+ else if(months[plan]){const n=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+months[plan]);const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(n,last));}
+ else return '';
+ const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function explain(e){
+ if(e?.code==='23505')return 'Riferimento di pagamento già utilizzato. Controlla la transazione: non accreditare due volte.';
+ if(e?.code==='42501')return 'Autorizzazione amministratore non valida. Esci e accedi nuovamente.';
+ if(e?.code==='PGRST116')return 'La richiesta non è più in attesa. Aggiorna le richieste e consulta lo storico.';
+ return 'Operazione non confermata dal server. '+(e?.message||'Controlla la connessione e riprova dopo aver aggiornato.');
+}
 async function refresh(){
-const refreshSeq=++subscriptionRefreshSeq;status.textContent='Caricamento…';
-try{
-const {data:auth,error:authError}=await supabaseClient.auth.getUser();
-if(authError||auth.user?.app_metadata?.role!=='admin')throw Error('Accesso non autorizzato');
-const {data,error}=await supabaseClient.from('subscriptions').select('id,user_id,plan,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);
-if(error)throw error;
-const profileIds=[...new Set(data.map(item=>item.user_id))];
-let profiles=new Map();if(profileIds.length){const lookup=await supabaseClient.from('profiles').select('id,full_name,username,customer_code').in('id',profileIds);if(!lookup.error)profiles=new Map((lookup.data||[]).map(p=>[p.id,p]));}
-if(refreshSeq!==subscriptionRefreshSeq)return;
-const saved=new Map([...list.querySelectorAll('[data-subscription-id]')].map(card=>[card.dataset.subscriptionId,{ref:card.querySelector('input[data-payment-ref]')?.value||'',expiry:card.querySelector('input[type=date]')?.value||''}]));
-list.replaceChildren();status.textContent=data.length?'Richieste in attesa: '+data.length:'Nessuna richiesta in attesa.';
-for(const item of data){
-const card=document.createElement('div');card.className='card';card.dataset.subscriptionId=item.id;
-const profile=profiles.get(item.user_id);const customer=profile?.full_name||profile?.username||'Cliente';const code=profile?.customer_code||('SE-'+item.user_id.replaceAll('-','').toUpperCase());
-const p=document.createElement('p');p.textContent=(labels[item.plan]||item.plan)+' — Importo atteso: €'+(pricing[item.plan]||'da verificare')+' — Crediti: '+(includedCredits[item.plan]??'da verificare')+' — '+new Date(item.created_at).toLocaleString('it-IT')+' — Cliente: '+customer+' ('+code+') — Causale: SE-'+item.id;
-const ref=document.createElement('input');ref.placeholder='ID transazione bunq verificata';ref.setAttribute('aria-label','ID transazione bunq verificata');ref.maxLength=200;ref.dataset.paymentRef='';ref.value=saved.get(item.id)?.ref||'';
-const expiry=document.createElement('input');expiry.type='date';expiry.value=saved.get(item.id)?.expiry||'';expiry.setAttribute('aria-label','Data di scadenza concordata');if(item.plan==='daily'){expiry.hidden=true;expiry.disabled=true;p.textContent+=' — Durata: 24 ore dalla conferma';}
-const btn=document.createElement('button');btn.type='button';btn.textContent='CONFERMA PAGAMENTO E ACCREDITA';
-btn.onclick=async()=>{
-if(!ref.value.trim()|| (item.plan!=='daily'&&!expiry.value)){status.textContent=item.plan==='daily'?'Inserisci l’ID della transazione verificata.':'Inserisci riferimento del pagamento e data di scadenza.';return;}
-const now=new Date(), end=item.plan==='daily'?new Date(now.getTime()+24*60*60*1000):new Date(expiry.value+'T23:59:59');
-if(!Number.isFinite(end.getTime())||end<=now){status.textContent='Scadenza non valida.';return;}
-if(!confirm('Confermi di aver verificato in bunq l’importo, la causale e l’ID univoco della transazione reale?'))return;
-btn.disabled=true;
-try{
-const {data,error}=await supabaseClient.from('subscriptions').update({status:'active',activated_at:now.toISOString(),expires_at:end.toISOString(),payment_reference:ref.value.trim()}).eq('id',item.id).eq('status','pending').select('id,credits_granted_at').single();
-if(error||!data)throw error||Error('Richiesta non aggiornata');
-await refresh();window.dispatchEvent(new Event('se-subscriptions-updated'));status.textContent=(data.credits_granted_at?'Abbonamento attivato: '+includedCredits[item.plan]+' crediti registrati. ':'Abbonamento attivato: accredito da verificare. ')+status.textContent;
-}catch(e){status.textContent='Attivazione non riuscita. Verifica riferimento e autorizzazioni.';btn.disabled=false;}
-};
-card.append(p,ref,expiry,btn);list.append(card);
+ if(busy)return;
+ const token=++seq,mode=view;
+ status.textContent='Caricamento…';
+ try{
+  await admin();
+  let query=supabaseClient.from('subscriptions').select('id,user_id,plan,status,created_at,activated_at,expires_at,payment_reference,credits_granted_at');
+  query=mode==='pending'?query.eq('status','pending').order('created_at',{ascending:true}):query.in('status',['active','expired']).order('activated_at',{ascending:false});
+  const {data,error}=await query.limit(100);if(error)throw error;
+  const rows=data||[],ids=[...new Set(rows.map(r=>r.user_id))];
+  let profiles=new Map();
+  if(ids.length){const lookup=await supabaseClient.from('profiles').select('id,full_name,username,customer_code').in('id',ids);if(!lookup.error)profiles=new Map((lookup.data||[]).map(p=>[p.id,p]));}
+  if(token!==seq||mode!==view||busy)return;
+  list.replaceChildren();items.clear();
+  for(const item of rows)items.set(item.id,item);
+  if(!items.has(selected))selected=null;
+  status.textContent=mode==='pending'?(rows.length?'Richieste in attesa: '+rows.length:'Nessuna richiesta in attesa.'):(rows.length?'Richieste approvate: '+rows.length:'Nessuna richiesta confermata.');
+  for(const item of rows){
+   const profile=profiles.get(item.user_id);
+   const name=profile?.full_name||profile?.username||'Cliente';
+   const code=profile?.customer_code||('SE-'+item.user_id.replaceAll('-','').toUpperCase());
+   const card=el('div');card.className='card';card.dataset.subscriptionId=item.id;
+   const title=el('strong',(labels[item.plan]||item.plan)+' — '+name);card.append(title);
+   card.append(el('p','Cliente: '+code+' · Causale: SE-'+item.id+' · Richiesta: '+fmt(item.created_at)+' · Importo: €'+(pricing[item.plan]||'da verificare')+' · Crediti: '+(includedCredits[item.plan]??'da verificare')));
+   if(mode==='confirmed'){
+    const p=el('p',item.credits_granted_at?'✓ APPROVATA — accredito registrato il '+fmt(item.credits_granted_at):'⚠ Attivata — accredito non verificato');
+    p.style.color=item.credits_granted_at?'#89e49d':'#ffb4a9';
+    card.append(p,el('p','Conferma: '+fmt(item.activated_at)+' · Scadenza: '+fmt(item.expires_at)+' · Riferimento: '+(item.payment_reference||'—')));
+    list.append(card);continue;
+   }
+   const selection=el('label');selection.style.cssText='display:flex;align-items:center;gap:8px;margin:8px 0';
+   const radio=el('input');radio.type='radio';radio.name='se-selected-request';radio.value=item.id;radio.checked=selected===item.id;radio.style.cssText='width:auto;flex:0 0 auto;margin:0';
+   radio.addEventListener('change',()=>{selected=item.id;controls();});
+   selection.append(radio,document.createTextNode('Seleziona per annullare'));card.append(selection);
+   const draft=drafts.get(item.id)||{ref:'',expiry:draftDate(item.plan)};drafts.set(item.id,draft);
+   const refLabel=el('label','Riferimento univoco della transazione bunq verificata');
+   const ref=el('input');ref.type='text';ref.id='ref-'+item.id;refLabel.htmlFor=ref.id;ref.placeholder='ID della transazione ricevuta';ref.maxLength=200;ref.autocomplete='off';ref.value=draft.ref;ref.dataset.paymentRef='';
+   ref.addEventListener('input',()=>{draft.ref=ref.value;});
+   card.append(refLabel,ref);
+   const expiry=el('input');expiry.type='date';expiry.id='expiry-'+item.id;expiry.value=draft.expiry;
+   expiry.addEventListener('input',()=>{draft.expiry=expiry.value;});
+   if(item.plan==='daily'){card.append(el('p','Durata: 24 ore dalla conferma.'));}
+   else{const lab=el('label','Data di scadenza (verifica o modifica)');lab.htmlFor=expiry.id;card.append(lab,expiry);}
+   const info=el('p','');info.setAttribute('role','status');info.style.color='#ffb4a9';
+   const approve=el('button','CONFERMA PAGAMENTO E ACCREDITA');approve.type='button';
+   approve.onclick=async()=>{
+    if(busy)return;
+    const reference=ref.value.trim(),now=new Date(),end=item.plan==='daily'?new Date(now.getTime()+86400000):new Date(expiry.value+'T23:59:59');
+    info.textContent='';
+    if(!reference){info.textContent='Inserisci il riferimento della transazione ricevuta su bunq.';ref.focus();return;}
+    if(!Number.isFinite(end.getTime())||end<=now){info.textContent='Inserisci una data di scadenza futura.';expiry.focus();return;}
+    if(!confirm('Hai verificato il pagamento reale di €'+pricing[item.plan]+' per '+name+'? Confermando accrediterai '+includedCredits[item.plan]+' crediti.'))return;
+    busy=true;++seq;controls();announce('Conferma in corso…');
+    try{
+     await admin();
+     const {data:result,error}=await supabaseClient.from('subscriptions').update({status:'active',activated_at:now.toISOString(),expires_at:end.toISOString(),payment_reference:reference}).eq('id',item.id).eq('status','pending').select('id,status,credits_granted_at').single();
+     if(error)throw error;
+     if(!result||result.status!=='active'||!result.credits_granted_at)throw Error('L’accredito non risulta registrato. Non ripetere il pagamento: consulta lo storico.');
+     selected=null;drafts.delete(item.id);
+     announce('✓ RICHIESTA APPROVATA — '+name+' · '+includedCredits[item.plan]+' crediti accreditati il '+fmt(result.credits_granted_at)+'.',true);
+     window.dispatchEvent(new Event('se-subscriptions-updated'));
+    }catch(e){announce(explain(e));}
+    finally{busy=false;controls();await refresh();}
+   };
+   card.append(approve,info);list.append(card);
+  }
+  controls();
+ }catch(e){if(token===seq){status.textContent='Impossibile caricare le richieste: '+(e?.message||'Errore');controls();}}
 }
-}catch(e){if(refreshSeq===subscriptionRefreshSeq)status.textContent='Impossibile caricare le richieste.';}
-}
-load.addEventListener('click',refresh);
-let subscriptionSessionUser=null;
-supabaseClient?.auth.onAuthStateChange((event,session)=>{const uid=session?.user?.id||null;if(event==='SIGNED_OUT'||uid!==subscriptionSessionUser){subscriptionSessionUser=uid;++subscriptionRefreshSeq;list.replaceChildren();status.textContent='';}});
+load.addEventListener('click',e=>{if(busy)return;if(e.isTrusted||view==='pending'){view='pending';refresh();}});
+history.addEventListener('click',()=>{if(!busy){view='confirmed';selected=null;controls();refresh();}});
+cancel.addEventListener('click',async()=>{
+ if(busy||view!=='pending'||!selected||!items.has(selected))return;
+ const id=selected,item=items.get(id);
+ if(!confirm('Annullare questa richiesta '+(labels[item.plan]||item.plan)+'? Verrà rimossa da quelle in attesa senza accreditare crediti. Se è già stata pagata, verifica prima il pagamento.'))return;
+ busy=true;++seq;controls();announce('Annullamento in corso…');
+ try{
+  await admin();
+  const {data,error}=await supabaseClient.from('subscriptions').update({status:'cancelled'}).eq('id',id).eq('status','pending').select('id,status').single();
+  if(error)throw error;if(!data||data.status!=='cancelled')throw Error('Annullamento non registrato');
+  selected=null;drafts.delete(id);announce('✓ RICHIESTA ANNULLATA — rimossa dalle richieste in corso. Nessun credito accreditato.',true);
+  window.dispatchEvent(new Event('se-subscriptions-updated'));
+ }catch(e){announce(explain(e));}
+ finally{busy=false;controls();await refresh();}
+});
+supabaseClient?.auth.onAuthStateChange((event,session)=>{const uid=session?.user?.id||null;if(event==='SIGNED_OUT'||uid!==sessionUser){sessionUser=uid;++seq;list.replaceChildren();items.clear();drafts.clear();selected=null;view='pending';status.textContent='';receipt.textContent='';controls();}});
+controls();
 })();
 </script>
 <script>
