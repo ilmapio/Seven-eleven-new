@@ -137,6 +137,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <p class="price">€0</p>
 <p>Iscrizione gratuita</p>
 </div>
+<div class="card" id="dailySubscriptionCard"><h3>GIORNALIERO</h3><p class="price">€9,99</p><p>10 crediti</p><p>Durata: 24 ore. Acquistabile nuovamente dopo ogni conferma.</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a></div>
 <div class="card"><h3>SETTIMANALE</h3><p class="price">€10</p><p>10 crediti</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a></div>
 <div class="card"><h3>MENSILE</h3><p class="price">€29,99</p><p>30 crediti</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
 </div>
@@ -203,7 +204,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 </div>
 </div>
 <p class="notice">I crediti acquistati sono inclusi negli abbonamenti e vengono accreditati dopo la conferma del pagamento. I concorsi non sono ancora attivi.</p>
-<a href="#subscriptions" class="payment-link">SCEGLI UN ABBONAMENTO</a><button type="button" disabled>RICHIEDI CONVERSIONE</button>
+<button type="button" class="payment-link" id="walletDailySubscription">ABBONAMENTO GIORNALIERO — €9,99 / 10 CREDITI</button><button type="button" disabled>RICHIEDI CONVERSIONE</button>
 </section>
 
 <section id="community" data-protected hidden>
@@ -488,13 +489,14 @@ document.getElementById("assessmentUpload").addEventListener("submit",async even
 <script>document.querySelectorAll('.cause-icon').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.cause-icon').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!open));}));document.addEventListener('click',e=>{if(!e.target.closest('.cause-icon'))document.querySelectorAll('.cause-icon').forEach(x=>x.setAttribute('aria-expanded','false'));});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.cause-icon').forEach(x=>x.setAttribute('aria-expanded','false'));});</script><nav id="official-social-links" aria-label="Canali social ufficiali" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:20px"><a href="https://youtube.com/@7evenelevenchannel-i9z" target="_blank" rel="noopener noreferrer" style="color:#d4af37">YouTube</a><a href="https://www.instagram.com/7eveneleven2026/" target="_blank" rel="noopener noreferrer" style="color:#d4af37">Instagram</a><a href="https://www.tiktok.com/@7eveneleven7" target="_blank" rel="noopener noreferrer" style="color:#d4af37">TikTok</a><a href="https://t.me/Sevenelevensport" target="_blank" rel="noopener noreferrer" style="color:#d4af37">Telegram</a><a href="https://www.facebook.com/share/1E2TmPw8L5/" target="_blank" rel="noopener noreferrer" style="color:#d4af37">Facebook</a></nav>
 <script>
 document.querySelectorAll('#subscriptions a.payment-link').forEach(a=>{
-const plans={'SETTIMANALE':'weekly','MENSILE':'monthly','TRIMESTRALE':'quarterly','SEMESTRALE':'semiannual','ANNUALE':'annual','PREMIUM':'premium','PLATINUM':'platinum'};
+const plans={'GIORNALIERO':'daily','SETTIMANALE':'weekly','MENSILE':'monthly','TRIMESTRALE':'quarterly','SEMESTRALE':'semiannual','ANNUALE':'annual','PREMIUM':'premium','PLATINUM':'platinum'};
 const plan=plans[a.closest('.card').querySelector('h3').textContent.trim()];
 if(!plan)return;
 const url=a.href;
 const b=document.createElement('button');b.type='button';b.className=a.className;b.textContent='RICHIEDI ABBONAMENTO';
 const status=document.createElement('p');status.setAttribute('role','status');
 a.replaceWith(b,status);
+if(plan==='daily'){b.id='requestDailySubscription';document.getElementById('walletDailySubscription')?.addEventListener('click',()=>{window.go('subscriptions');document.getElementById('dailySubscriptionCard')?.scrollIntoView({block:'start'});b.focus();b.click();});}
 b.addEventListener('click',async()=>{
 b.disabled=true;
 try{
@@ -505,7 +507,7 @@ if(readError)throw readError;
 let id=existing?.[0]?.id;
 if(!id){const {data:request,error:insertError}=await supabaseClient.from('subscriptions').insert({user_id:data.user.id,plan}).select('id').single();if(insertError)throw insertError;id=request.id;}
 const orderCode='SE-'+id;
-status.textContent='Richiesta registrata — pagamento da verificare. Inserisci nella descrizione del pagamento il codice: '+orderCode;
+status.textContent=(plan==='daily'?'Giornaliero: €9,99 — 10 crediti dopo conferma. ':'')+'Richiesta registrata — pagamento da verificare. Inserisci nella descrizione del pagamento il codice: '+orderCode;
 const copy=document.createElement('button');copy.type='button';copy.textContent='COPIA CODICE';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(orderCode);copy.textContent='CODICE COPIATO';}catch{copy.textContent='COPIA IL CODICE MOSTRATO SOPRA';}});
 const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='PROSEGUI AL PAGAMENTO BUNQ';status.append(document.createElement('br'),copy,document.createElement('br'),link);
 }catch(e){status.textContent='Impossibile registrare la richiesta. Riprova o contatta l’assistenza.';}finally{b.disabled=false;}
@@ -515,9 +517,9 @@ const link=document.createElement('a');link.href=url;link.target='_blank';link.r
 <script>
 (()=>{
 const list=document.getElementById('adminSubscriptionList'), status=document.getElementById('adminSubscriptionStatus'), load=document.getElementById('loadSubscriptions');
-const labels={weekly:'Settimanale',monthly:'Mensile',quarterly:'Trimestrale',semiannual:'Semestrale',annual:'Annuale',premium:'Premium',platinum:'Platinum'};
-const pricing={weekly:'10,00',monthly:'29,99',quarterly:'59,99',semiannual:'79,99',annual:'249,00',premium:'499,00',platinum:'999,00'};
-const includedCredits={weekly:10,monthly:30,quarterly:60,semiannual:80,annual:250,premium:30,platinum:100};
+const labels={daily:'Giornaliero',weekly:'Settimanale',monthly:'Mensile',quarterly:'Trimestrale',semiannual:'Semestrale',annual:'Annuale',premium:'Premium',platinum:'Platinum'};
+const pricing={daily:'9,99',weekly:'10,00',monthly:'29,99',quarterly:'59,99',semiannual:'79,99',annual:'249,00',premium:'499,00',platinum:'999,00'};
+const includedCredits={daily:10,weekly:10,monthly:30,quarterly:60,semiannual:80,annual:250,premium:30,platinum:100};
 async function refresh(){
 list.replaceChildren();status.textContent='Caricamento…';
 try{
@@ -530,11 +532,11 @@ for(const item of data){
 const card=document.createElement('div');card.className='card';
 const p=document.createElement('p');p.textContent=(labels[item.plan]||item.plan)+' — Importo atteso: €'+(pricing[item.plan]||'da verificare')+' — Crediti: '+(includedCredits[item.plan]??'da verificare')+' — '+new Date(item.created_at).toLocaleString('it-IT')+' — Utente: '+item.user_id+' — Causale: SE-'+item.id;
 const ref=document.createElement('input');ref.placeholder='ID transazione bunq verificata';ref.setAttribute('aria-label','ID transazione bunq verificata');ref.maxLength=200;
-const expiry=document.createElement('input');expiry.type='date';expiry.setAttribute('aria-label','Data di scadenza concordata');
+const expiry=document.createElement('input');expiry.type='date';expiry.setAttribute('aria-label','Data di scadenza concordata');if(item.plan==='daily'){expiry.hidden=true;expiry.disabled=true;p.textContent+=' — Durata: 24 ore dalla conferma';}
 const btn=document.createElement('button');btn.type='button';btn.textContent='CONFERMA PAGAMENTO E ACCREDITA';
 btn.onclick=async()=>{
-if(!ref.value.trim()||!expiry.value){status.textContent='Inserisci riferimento del pagamento e data di scadenza.';return;}
-const now=new Date(), end=new Date(expiry.value+'T23:59:59');
+if(!ref.value.trim()|| (item.plan!=='daily'&&!expiry.value)){status.textContent=item.plan==='daily'?'Inserisci l’ID della transazione verificata.':'Inserisci riferimento del pagamento e data di scadenza.';return;}
+const now=new Date(), end=item.plan==='daily'?new Date(now.getTime()+24*60*60*1000):new Date(expiry.value+'T23:59:59');
 if(!Number.isFinite(end.getTime())||end<=now){status.textContent='Scadenza non valida.';return;}
 if(!confirm('Confermi di aver verificato in bunq l’importo, la causale e l’ID univoco della transazione reale?'))return;
 btn.disabled=true;
