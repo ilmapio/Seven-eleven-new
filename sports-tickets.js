@@ -6,10 +6,9 @@
   const cards = [...games.querySelectorAll('.grid > .card')];
   const types = [
     { id: 'golden-11', name: 'GOLDEN ELEVEN', limit: 10, exact: false, jolly: false },
-    { id: 'magic-seven', name: 'MAGIC SEVEN', limit: 6, exact: false, jolly: true },
-    { id: 'super-3', name: 'SUPER 3', limit: 3, exact: true, jolly: true }
+    { id: 'magic-seven', name: 'MAGIC SEVEN', limit: 6, exact: false, jolly: true }
   ];
-  const ticketCost = (type, jolly) => type.id==='golden-11' ? (jolly ? 2 : 1) : type.id==='magic-seven' ? 7 : 3;
+  const ticketCost = (type, jolly) => type.id==='golden-11' ? (jolly ? 2 : 1) : 7;
   const creditLabel = n => n+' '+(n===1?'credito':'crediti');
   const panel = document.createElement('div');
   panel.className = 'card';
