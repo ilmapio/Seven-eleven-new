@@ -264,6 +264,9 @@ alert("Funzione non ancora attiva.");
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 if (!window.supabase) { document.getElementById("authMessage").textContent = "Servizio di autenticazione non caricato. Ricarica la pagina."; }
+const seAuthReturn = new URLSearchParams(location.hash.slice(1));
+const seEmailConfirmation = ['signup','email'].includes(seAuthReturn.get('type'));
+const seEmailLinkError = seAuthReturn.has('error') || seAuthReturn.has('error_code');
 const supabaseClient = window.supabase?.createClient(
 "https://yprzyibumflsqzailalm.supabase.co",
 "sb_publishable_UdvqA7-kCYORIRi_YkmvqA_QxD6cWmb"
@@ -355,6 +358,40 @@ el("signupForm").addEventListener("submit", event => submitAuth(event, async () 
   if(error) throw error;
   el("signupPassword").value=""; msg(data.session ? "Registrazione completata." : "Se la registrazione è disponibile per questo indirizzo, riceverai una email di conferma. Controlla anche lo spam.");
 }));
+// Existing confirmation-email button: send only after explicit user action.
+el("resendSignup").addEventListener("click", async () => {
+  const button=el("resendSignup"), input=el("signupEmail"), status=el("resendStatus");
+  const email=input.value.trim();
+  if(!email||!input.checkValidity()){status.textContent="Inserisci l'indirizzo email usato per la registrazione.";input.focus();return;}
+  if(!supabaseClient){status.textContent="Servizio di autenticazione non disponibile. Ricarica la pagina.";return;}
+  button.disabled=true;status.textContent="Richiesta di reinvio in corso…";
+  try{
+    const {error}=await supabaseClient.auth.resend({type:"signup",email,options:{emailRedirectTo:location.origin+location.pathname}});
+    if(error){
+      if(error.status===429||error.code==="over_email_send_rate_limit"){status.textContent="Limite temporaneo raggiunto. Attendi prima di riprovare.";return;}
+      console.warn("Reinvio conferma:",error.code||error.status||"unknown");
+      status.textContent="Invio non riuscito. Riprova più tardi o contatta info7eveneleven@gmail.com.";return;
+    }
+    status.textContent="Richiesta accettata. Se la conferma è ancora necessaria, controlla la posta e lo spam.";
+  }catch{status.textContent="Invio non riuscito. Riprova più tardi.";}
+  finally{button.disabled=false;}
+});
+if(seEmailLinkError){
+  setTimeout(()=>{go("account");msg("Il collegamento email non è valido o è scaduto. Richiedi un nuovo messaggio dall'area personale.");},0);
+}else if(seEmailConfirmation && supabaseClient){
+  let seConfirmationHandled=false;
+  async function seFinishConfirmation(session){
+    if(!session||seConfirmationHandled)return;
+    seConfirmationHandled=true;
+    try{
+      const {data,error}=await supabaseClient.auth.getUser();
+      if(error||!data?.user?.email_confirmed_at){msg("Conferma non verificata. Accedi dopo aver confermato il tuo indirizzo.");return;}
+      go("account");msg("Email confermata. Accesso effettuato.");
+    }catch{msg("Conferma non verificata. Prova ad accedere.");}
+  }
+  supabaseClient.auth.onAuthStateChange((_event,session)=>setTimeout(()=>seFinishConfirmation(session),0));
+  supabaseClient.auth.getSession().then(({data,error})=>{if(!error)seFinishConfirmation(data.session);}).catch(()=>{});
+}
 el("profileForm").addEventListener("submit", event => submitAuth(event, async () => {
  const name=el("profileName").value.trim();
  if(!name) throw Error("Inserisci il nome.");
