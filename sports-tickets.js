@@ -27,6 +27,12 @@
   const scroll = () => panel.scrollIntoView({block:'start',behavior:'smooth'});
   let seq = 0;
   let sending = false;
+  // Retain a unique request token until the server confirms the receipt.
+  const pendingRequests=new Map();
+  const pendingKey=(user,type,round)=>['se-ticket-request',user,type.id,round.league,round.season,round.matchday].join(':');
+  const remember=(key,value)=>{pendingRequests.set(key,value);try{sessionStorage.setItem(key,JSON.stringify(value));}catch(_){}};
+  const recall=key=>{if(pendingRequests.has(key))return pendingRequests.get(key);try{return JSON.parse(sessionStorage.getItem(key)||'null');}catch(_){return null;}};
+  const forget=key=>{pendingRequests.delete(key);try{sessionStorage.removeItem(key);}catch(_){}};
   function showError(text, type) {
     panel.replaceChildren(make('p',text));
     const retry=make('button','RIPROVA');
@@ -106,41 +112,78 @@
     submit.type='submit';
     const status=make('p');
     status.setAttribute('role','status');
+    const newTicket=make('button','NUOVA SCHEDINA');newTicket.type='button';newTicket.hidden=true;
+    let pending=null,confirmed=false;
+    newTicket.onclick=()=>{if(!sending&&confirmed&&token===seq)renderRound(type,round,content,choose,token);};
     const account=make('a','ACCEDI AL TUO ACCOUNT');
     account.href='#account'; account.hidden=true;
     const count=()=>fields.filter(f=>f.select.value!=='').length;
     const refresh=()=>{
       const n=count();
       counter.textContent=n+' / '+type.limit+' pronostici selezionati';
-      submit.textContent='INVIA SCHEDINA · '+creditLabel(ticketCost(type,!!jolly.value));
-      submit.disabled=sending||n!==type.limit||(type.jolly&&!jolly.value)||time(round.deadline)<=Date.now();
-      fields.forEach(({select})=>{select.disabled=sending||(!select.value&&n>=type.limit);});
-      jolly.disabled=sending; choose.disabled=sending;
+      submit.textContent=confirmed?'SCHEDINA REGISTRATA':pending?'VERIFICA / RIPROVA INVIO':'INVIA SCHEDINA · '+creditLabel(ticketCost(type,!!jolly.value));
+      submit.disabled=sending||confirmed||(!pending&&(n!==type.limit||(type.jolly&&!jolly.value)||time(round.deadline)<=Date.now()));
+      fields.forEach(({select})=>{select.disabled=sending||confirmed||!!pending||(!select.value&&n>=type.limit);});
+      jolly.disabled=sending||confirmed||!!pending; choose.disabled=sending||!!pending;
+      newTicket.hidden=!confirmed;newTicket.disabled=sending;
     };
     fields.forEach(({select})=>select.addEventListener('change',refresh)); jolly.addEventListener('change',refresh);
-    form.append(jollyLabel,submit,status,account); content.append(form); refresh();
+    form.append(jollyLabel,submit,status,newTicket,account); content.append(form); refresh();
     form.onsubmit=async e=>{
       e.preventDefault();
-      if(sending||token!==seq) return;
-      if(count()!==type.limit || (type.jolly&&!jolly.value)) {status.textContent='Completa tutti i pronostici richiesti.';return;}
-      if(time(round.deadline)<=Date.now()) {status.textContent='La giornata è chiusa.';refresh();return;}
+      if(sending||confirmed||token!==seq) return;
+      if(!pending&&(count()!==type.limit || (type.jolly&&!jolly.value))) {status.textContent='Completa tutti i pronostici richiesti.';return;}
+      if(!pending&&time(round.deadline)<=Date.now()) {status.textContent='La giornata è chiusa.';refresh();return;}
       sending=true; refresh(); status.textContent='Invio in corso…';account.hidden=true;
       try {
         const {data:auth,error:authError}=await supabaseClient.auth.getUser();
         if(authError||!auth?.user){status.textContent='Accedi per registrare la schedina.';account.hidden=false;return;}
+        const key=pendingKey(auth.user.id,type,round);
+        if(pending&&pending.user!==auth.user.id)pending=null;
         const picks=Object.fromEntries(fields.filter(f=>f.select.value).map(f=>[f.id,f.select.value]));
-        const payload={game:type.id,league:round.league,season:round.season,matchday:round.matchday,picks,jolly:jolly.value||null};
-        const {data,error}=await supabaseClient.from('free_sport_tickets').insert(payload).select('id').single();
+        const current={game:type.id,league:round.league,season:round.season,matchday:round.matchday,picks,jolly:jolly.value||null};
+        if(!pending){
+          const saved=recall(key);
+          if(saved&&saved.user===auth.user.id&&typeof saved.requestId==='string'&&saved.payload?.client_request_id===saved.requestId&&saved.payload.game===type.id&&saved.payload.league===round.league&&saved.payload.season===round.season&&saved.payload.matchday===round.matchday){
+            pending=saved;
+          }else{
+            const requestId=crypto.randomUUID();
+            pending={user:auth.user.id,requestId,payload:{...current,client_request_id:requestId}};
+            remember(key,pending);
+          }
+        }
+        const restore=()=>{
+          fields.forEach(f=>{f.select.value=pending.payload.picks[f.id]||'';});
+          jolly.value=pending.payload.jolly||'';
+        };
+        const receipt=async()=>{
+          const {data,error}=await supabaseClient.from('free_sport_tickets').select('id').eq('user_id',auth.user.id).eq('client_request_id',pending.requestId).maybeSingle();
+          if(error)throw error;
+          return data;
+        };
+        const complete=async data=>{
+          if(!data?.id)throw Error('Ricevuta mancante');
+          restore();
+          const cost=ticketCost(type,!!pending.payload.jolly);
+          forget(key);pending=null;confirmed=true;
+          status.textContent='Schedina registrata. Costo addebitato: '+creditLabel(cost)+'. Ricevuta: '+data.id+'.';
+          if(typeof loadWallet==='function') { try { await loadWallet({user:auth.user}); } catch (_) {} }
+        };
+        // A retry first looks for this exact request, never starts a second debit.
+        const existing=await receipt();
+        if(existing){await complete(existing);return;}
+        if(time(round.deadline)<=Date.now()){forget(key);pending=null;status.textContent='La giornata è chiusa; nessuna ricevuta per questo invio.';return;}
+        const same=Object.keys(current.picks).length===Object.keys(pending.payload.picks).length&&Object.entries(current.picks).every(([k,v])=>pending.payload.picks[k]===v)&&current.jolly===pending.payload.jolly;
+        if(!same){restore();status.textContent='Pronostici del precedente invio ripristinati. Premi VERIFICA / RIPROVA INVIO per completare quella schedina.';return;}
+        const {data,error}=await supabaseClient.from('free_sport_tickets').insert(pending.payload).select('id').single();
         if(error) {
-          if(error.code==='23505') {status.textContent='Hai già inviato una schedina per questa sfida e giornata.';return;}
-          if(error.code==='P0001') {status.textContent=error.message;return;}
+          if(error.code==='23505') {const found=await receipt();if(found){await complete(found);return;}throw error;}
+          if(error.code==='P0001') {forget(key);pending=null;status.textContent=error.message;return;}
           throw error;
         }
-        if(!data?.id) throw Error('Ricevuta mancante');
-        status.textContent='Schedina registrata. Costo addebitato: '+creditLabel(ticketCost(type,!!jolly.value))+'. Ricevuta: '+data.id+'.';
-        if(typeof loadWallet==='function') { try { await loadWallet({user:auth.user}); } catch (_) { /* Receipt remains valid; refresh wallet on next account visit. */ } }
+        await complete(data);
       } catch {
-        status.textContent='Invio non confermato. Riprova: non verrà registrato un duplicato.';
+        status.textContent='Invio non confermato. Premi VERIFICA / RIPROVA INVIO per recuperare la stessa richiesta senza un secondo addebito.';
       } finally {sending=false;refresh();}
     };
   }
