@@ -184,6 +184,38 @@
   const history=make('button','I MIEI PRONOSTICI'); history.type='button';
   history.style.cssText='display:block;margin:16px auto;';
   history.onclick=showMyTickets; games.insertBefore(history,panel);
+  // Read configured jackpots directly from the server; display does not activate cash prizes.
+  const jackpotLabels=new Map();
+  const currency=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'});
+  types.forEach((type,i)=>{
+    const card=cards[i]; if(!card)return;
+    const label=make('p','Jackpot: aggiornamento…');
+    label.setAttribute('aria-live','polite');
+    const button=card.querySelector('button');
+    if(button)card.insertBefore(label,button); else card.append(label);
+    jackpotLabels.set(type.id,label);
+  });
+  let jackpotLoading=false;
+  async function loadJackpots(){
+    if(jackpotLoading)return;
+    jackpotLoading=true;
+    try{
+      const {data,error}=await supabaseClient.from('jackpot_settings')
+        .select('game,current_value,weekly_increment').in('game',types.map(t=>t.id));
+      if(error)throw error;
+      for(const type of types){
+        const label=jackpotLabels.get(type.id);if(!label)continue;
+        const row=(data||[]).find(x=>x.game===type.id);
+        const value=row?.current_value;
+        if(value==null||!Number.isFinite(Number(value))||Number(value)<0){label.textContent='Jackpot: dato non disponibile';continue;}
+        label.textContent='Jackpot configurato: '+currency.format(Number(value))+' — non attivo per premi in denaro';
+      }
+    } catch {for(const label of jackpotLabels.values())label.textContent='Jackpot: aggiornamento non disponibile';}
+    finally{jackpotLoading=false;}
+  }
+  loadJackpots();
+  window.addEventListener('hashchange',()=>{if(location.hash==='#games')loadJackpots();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#games')loadJackpots();});
   types.forEach((type,i)=>{
     const button=cards[i]?.querySelector('button');
     if(!button) return;
