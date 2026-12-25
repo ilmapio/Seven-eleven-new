@@ -8,6 +8,15 @@
   panel.hidden=true;
   panel.setAttribute('aria-label','Avvisi abbonamenti amministratore');
   panel.style.cssText='position:fixed;left:12px;bottom:12px;z-index:100003;max-width:min(65vw,310px);background:#161616;color:white;padding:8px;border:1px solid #d4af37;border-radius:10px;box-shadow:0 3px 14px #0008;';
+  const bell=document.createElement('button');
+  bell.type='button';bell.textContent='🔔';
+  bell.style.cssText='display:block;width:100%;min-width:44px;min-height:44px;padding:8px;background:#333;color:#fff;border:1px solid #777;border-radius:7px;font-size:18px;line-height:1.2;';
+  bell.setAttribute('aria-label','Apri notifiche amministratore');
+  bell.setAttribute('aria-controls','se-subscription-alert-details');
+  bell.setAttribute('aria-expanded','false');
+  const details=document.createElement('div');
+  details.id='se-subscription-alert-details';
+  details.hidden=true;
   const summary=document.createElement('button');
   summary.type='button';
   summary.style.cssText='display:block;width:100%;margin:0 0 6px;padding:10px;border-radius:7px;background:#333;color:#fff;text-align:left;';
@@ -18,13 +27,32 @@
   const information=document.createElement('p');
   information.style.cssText='font-size:11px;margin:6px 0 0;line-height:1.25;';
   information.textContent='Controllo automatico ogni 12 secondi.';
-  panel.append(summary,sound,information);
+  details.append(summary,sound,information);
+  panel.append(bell,details);
+  function setExpanded(expanded){
+    details.hidden=!expanded;
+    bell.setAttribute('aria-expanded',String(expanded));
+    bell.setAttribute('aria-label',expanded?'Chiudi notifiche amministratore':'Apri notifiche amministratore');
+    bell.style.marginBottom=expanded?'6px':'0';
+  }
+  bell.addEventListener('click',()=>{if(administrator)setExpanded(details.hidden);});
+  document.addEventListener('pointerdown',event=>{
+    if(administrator&&!details.hidden&&!panel.contains(event.target))setExpanded(false);
+  },true);
+  document.addEventListener('click',event=>{
+    if(administrator&&!details.hidden&&!panel.contains(event.target))setExpanded(false);
+  },true);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&administrator&&!details.hidden)setExpanded(false);
+  });
   document.body.append(panel);
   const adminList=()=>document.getElementById('adminSubscriptionList');
   const load=()=>document.getElementById('loadSubscriptions');
   let activeUser=null,administrator=false,busy=false,generation=0,lastIds=null,lastCount=null,context=null,soundEnabled=false;
   function paint(count,error=false){
     summary.textContent=error?'⚠️ AVVISI NON DISPONIBILI':count===null?'RICHIESTE · CONTROLLO…':count===0?'ABBONAMENTI · 0 RICHIESTE':('🔔 '+count+' '+(count===1?'RICHIESTA IN ATTESA':'RICHIESTE IN ATTESA'));
+    bell.textContent=error?'🔔 !':count>0?'🔔 '+count:'🔔';
+    bell.style.background=error?'#975b13':count>0?'#b91c1c':'#333';
     summary.style.background=error?'#975b13':count>0?'#b91c1c':'#333';
     panel.style.borderColor=error?'#efb458':count>0?'#ff6464':'#d4af37';
     const link=document.getElementById('adminLink');
@@ -66,7 +94,7 @@
     }catch{soundEnabled=false;audioLabel();information.textContent='Suono non disponibile; l’avviso visivo rimane attivo.';}
   });
   function reset(){
-    administrator=false;activeUser=null;lastIds=null;lastCount=null;soundEnabled=false;panel.hidden=true;audioLabel();
+    administrator=false;activeUser=null;lastIds=null;lastCount=null;soundEnabled=false;panel.hidden=true;setExpanded(false);bell.textContent='🔔';bell.style.background='#333';audioLabel();
     const link=document.getElementById('adminLink');if(link)link.textContent='Amministratore';
   }
   function refreshList(){
@@ -80,7 +108,7 @@
       const {data:auth,error:authError}=await client.auth.getUser();
       if(token!==generation)return;
       if(authError||!auth?.user||auth.user.app_metadata?.role!=='admin'){reset();return;}
-      if(activeUser!==auth.user.id){lastIds=null;lastCount=null;soundEnabled=false;activeUser=auth.user.id;}
+      if(activeUser!==auth.user.id){lastIds=null;lastCount=null;soundEnabled=false;activeUser=auth.user.id;setExpanded(false);}
       administrator=true;panel.hidden=false;audioLabel();
       const {data,count,error}=await client.from('subscriptions').select('id,created_at',{count:'exact'}).eq('status','pending').order('created_at',{ascending:false}).limit(100);
       if(token!==generation||!administrator)return;
