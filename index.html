@@ -57,7 +57,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <a href="#analysis">Analisi</a>
 <a href="#youthAssessment">Consulenza</a>
 <a href="#quiz">Quiz</a>
-<a href="#account">Area personale</a>
+<a href="#account">Il mio profilo</a>
 <a href="#help">Aiuto</a>
 </nav></details>
 
@@ -209,12 +209,18 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="about"><h2>CHI SIAMO</h2><div class="card"><p>SEVEN ELEVEN è un'associazione culturale no profit che, con il supporto di Mazzola Communication, si occupa di analizzare, approfondire e commentare gli eventi sportivi riguardanti il mondo del calcio.</p><p>Informiamo i nostri utenti, li rendiamo partecipi e condividiamo con loro esperienze, conoscenze e cultura calcistica.</p><p>Offriamo inoltre un servizio di consulenza dedicato ai bambini delle scuole calcio e alle loro famiglie, con l'obiettivo di aiutarli a evitare errori e accompagnarli nel miglior percorso di crescita sportiva e personale.</p><p>Il nostro contributo vuole andare oltre lo sport: aiutare chi sta bene a crescere e sostenere chi sta male o si trova in difficoltà, devolvendo integralmente i nostri profitti in beneficenza.</p><p><strong>La nostra passione è il calcio. La nostra missione è aiutare gli altri.</strong></p></div></section>
 
 <section id="account">
-<h2>AREA PERSONALE</h2><a class="payment-link" href="#subscriptions">ABBONAMENTI</a><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden><div class="card"><h3>IL MIO ACCOUNT</h3><p id="sessionEmail"></p><p>Codice cliente: <strong id="customerCode" style="overflow-wrap:anywhere" aria-live="polite">—</strong></p><form id="profileForm"><label for="profileName">Nome e cognome</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SALVA PROFILO</button></form><form id="passwordChangeForm"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">AGGIORNA PASSWORD</button></form><button onclick="go('wallet')">PORTAFOGLIO</button><button onclick="go('community')">COMMUNITY</button><button onclick="go('chat')">CHAT PRIVATA</button><a id="adminLink" href="#admin" hidden style="display:none!important">Amministratore</a><p class="notice">Richiedi l’abbonamento, completa il pagamento e attendi la conferma manuale dell’amministratore.</p><button id="adminButton" type="button" hidden onclick="go('admin')">AMMINISTRATORE</button><button id="logoutButton">ESCI</button></div></div>
+<h2>IL MIO PROFILO</h2><a id="profilePublicSubscriptions" class="payment-link" href="#subscriptions">ABBONAMENTI</a><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden>
+<div class="grid" style="margin:12px 0">
+<div class="card"><h3>SALDO CREDITI</h3><p class="price" id="profileCreditTotal" aria-live="polite">—</p>
+<p>Acquistati: <strong id="profilePurchased">—</strong> · Bonus: <strong id="profileBonus">—</strong> · Vinti: <strong id="profileWon">—</strong></p><p id="profileWalletStatus" class="notice" role="status"></p><button type="button" onclick="go('wallet')">DETTAGLIO PORTAFOGLIO</button></div>
+<div class="card"><h3>ABBONAMENTO ATTIVO</h3><div id="profileSubscriptions" role="status" aria-live="polite">—</div><button type="button" id="profileRefresh">AGGIORNA SALDO E ABBONAMENTI</button><button type="button" onclick="go('subscriptions')">GESTISCI ABBONAMENTI</button></div>
+</div>
+<div class="card"><h3>IL MIO ACCOUNT</h3><p><strong>Email:</strong> <span id="sessionEmail"></span></p><p>Codice cliente: <strong id="customerCode" style="overflow-wrap:anywhere" aria-live="polite">—</strong></p><form id="profileForm"><label for="profileName">Nome e cognome</label><input id="profileName" required maxlength="120" autocomplete="name"><button type="submit">SALVA NOME</button></form><form id="profileContactForm"><label for="profileAddress">Indirizzo</label><textarea id="profileAddress" maxlength="300" autocomplete="street-address" rows="2" placeholder="Via, numero civico, città, CAP, paese"></textarea><label for="profilePhone">Numero di telefono</label><input id="profilePhone" type="tel" maxlength="40" autocomplete="tel" placeholder="Prefisso internazionale e numero"><button type="submit">SALVA RECAPITI</button><p class="notice" id="profileContactStatus" role="status"></p></form></div><div class="card"><h3>SICUREZZA ACCOUNT</h3><form id="passwordChangeForm"><label for="newPassword">Nuova password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><label for="confirmNewPassword">Conferma nuova password</label><input id="confirmNewPassword" type="password" minlength="8" required autocomplete="new-password"><button type="submit">AGGIORNA PASSWORD</button><p id="passwordStatus" role="status" aria-live="polite"></p></form></div><div class="card"><h3>SERVIZI E ACCESSO</h3><button onclick="go('community')">COMMUNITY</button><button onclick="go('chat')">CHAT PRIVATA</button><a id="adminLink" href="#admin" hidden style="display:none!important">Amministratore</a><p class="notice">Richiedi l’abbonamento, completa il pagamento e attendi la conferma manuale dell’amministratore.</p><button id="adminButton" type="button" hidden onclick="go('admin')">AMMINISTRATORE</button><button id="logoutButton">ESCI</button></div></div>
 <div class="grid" id="authForms">
 
 <div class="card">
 <h3>ACCEDI</h3>
-<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">ACCEDI</button></form><button type="button" id="resetPasswordButton">PASSWORD DIMENTICATA?</button>
+<form id="loginForm"><input id="loginEmail" type="email" placeholder="Email" required autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password"><button type="submit">ACCEDI</button></form><button type="button" id="resetPasswordButton">NON RICORDI LA PASSWORD?</button>
 </div>
 
 <div class="card">
@@ -231,7 +237,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <section id="quiz"><h2>QUIZ – Divertirsi per aiutare</h2><div class="card"><p>I nostri quiz nascono per farvi divertire e vivere il calcio in modo diverso, riportandovi alle emozioni degli anni Ottanta e alla tradizione della vecchia schedina del Totocalcio.</p><p>Un modo per mettere alla prova la vostra conoscenza del calcio, condividere la vostra passione e contribuire a una causa importante.</p><p>Tutti i proventi saranno devoluti integralmente in beneficenza.</p><p>Il progetto prevede la possibilità di ottenere crediti da destinare a donazioni per aiutare le persone in difficoltà, oltre a premi come vacanze al mare, omaggi e regali a sorpresa, secondo il regolamento delle iniziative.</p><p>Inoltre, proponiamo qualcosa di assolutamente originale: i Testa a Testa (Head to Head) e i Doppi Incrociati (Team Challenge), pensati per misurarvi con i vostri amici e parenti, individualmente o in coppia, condividendo la passione per il calcio e lo spirito della competizione.</p><p class="notice">Le sfide non sono ancora attive.</p><p><strong>Divertirsi, condividere la passione per il calcio e aiutare chi ne ha bisogno.</strong></p><button onclick="go('games')">SCOPRI LE SFIDE</button></div></section>
 <section id="analysis"><h2>ANALISI</h2><div class="card" id="se-calendar"><h3>Calendario e risultati — Serie A e Serie B</h3><label>Campionato <select id="se-league"><option value="ita.1">Serie A</option><option value="ita.2">Serie B</option></select></label><label>Data <input id="se-date" type="date"></label><button id="se-refresh" type="button">Aggiorna calendario</button><div id="se-matches" role="status"></div><small>Fonte: ESPN · aggiornamento ogni 60 secondi</small></div><script>(()=>{const box=document.getElementById('se-calendar'),league=document.getElementById('se-league'),day=document.getElementById('se-date'),out=document.getElementById('se-matches');day.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());let seq=0;async function refresh(){const n=++seq;out.textContent='Caricamento…';try{const u=new URL('https://site.api.espn.com/apis/site/v2/sports/soccer/'+league.value+'/scoreboard');u.searchParams.set('dates',day.value.replaceAll('-',''));u.searchParams.set('limit','100');const res=await fetch(u,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.events))throw Error('Risposta non valida');if(n!==seq)return;out.replaceChildren();if(!data.events.length)out.textContent='Nessuna partita per questa data.';for(const e of data.events){const c=e.competitions?.[0],h=c?.competitors?.find(t=>t.homeAway==='home'),a=c?.competitors?.find(t=>t.homeAway==='away'),st=c?.status?.type||e.status?.type;const p=document.createElement('p');p.textContent=(h?.team?.displayName||'—')+' – '+(a?.team?.displayName||'—')+' | '+(st?.state==='pre'?new Date(e.date).toLocaleString('it-IT',{timeZone:'Europe/Rome'}):(h?.score??'—')+' : '+(a?.score??'—'))+' | '+(st?.completed?'Terminata':st?.description||'');out.append(p)}}catch(e){if(n===seq)out.textContent='Fonte ESPN non disponibile. Riprova.'}}document.getElementById('se-refresh').onclick=refresh;league.onchange=day.onchange=refresh;function visible(){return box.getClientRects().length>0}window.addEventListener('hashchange',()=>{if(location.hash==='#analysis')refresh()});setInterval(()=>{if(visible())refresh()},60000);if(location.hash==='#analysis')refresh();})();</script><div class="card"><p>Attraverso il supporto di Mazzola Communication, analizziamo e commentiamo gli eventi calcistici, offrendo approfondimenti tecnici, tattici e sportivi.</p><p>Mettiamo a vostra disposizione la nostra esperienza professionale per aiutarvi a comprendere meglio le partite, le prestazioni dei calciatori, le scelte degli allenatori e le strategie di gioco.</p><p>Settimana dopo settimana, vi offriremo un servizio costantemente aggiornato, raccontandovi e spiegandovi ciò che è accaduto con competenza e professionalità.</p><p>Avrete sempre la possibilità di porre domande, chiarire i vostri dubbi, soddisfare le vostre curiosità ed esprimere le vostre opinioni, partecipando attivamente al confronto.</p><p><strong>Non soltanto guardare il calcio, ma imparare a comprenderlo.</strong></p><button onclick="go('community')">PARTECIPA AL CONFRONTO</button></div></section>
 
-<section id="help"><h2>AIUTO</h2><div class="card"><p>Per qualsiasi problema relativo al tuo abbonamento, per chiarimenti sui nostri servizi o sulla conversione dei crediti, puoi contattarci attraverso la piattaforma oppure scrivendo una mail all'indirizzo <a href="mailto:info7eveneleven@gmail.com">info7eveneleven@gmail.com</a>.</p></div><h2 id="contacts">CONTATTI</h2><div class="card"><p>Per informazioni, richieste, chiarimenti o assistenza, potete contattarci attraverso:</p><p><strong>Email:</strong> <a style="color:#d4af37" href="mailto:info7eveneleven@gmail.com">info7eveneleven@gmail.com</a></p><p><strong>Chat di assistenza:</strong> servizio previsto 24 ore su 24, 7 giorni su 7.</p><p>Siamo a vostra disposizione per qualsiasi domanda riguardante i nostri servizi e le nostre iniziative.</p><form id="se-support-form"><label>Oggetto <input name="subject" required maxlength="150"></label><label>Messaggio <textarea name="message" required maxlength="4000"></textarea></label><button type="submit">INVIA RICHIESTA</button><p role="status" id="se-support-status"></p></form><script>document.getElementById('se-support-form').addEventListener('submit',async function(e){e.preventDefault();const f=this,b=f.querySelector('button'),status=document.getElementById('se-support-status');b.disabled=true;try{const {data}=await supabaseClient.auth.getSession();if(!data.session){status.textContent='Accedi al tuo account per inviare una richiesta.';return;}const {error}=await supabaseClient.from('support_inbox').insert({subject:f.elements.subject.value.trim(),message:f.elements.message.value.trim()});if(error)throw error;f.reset();status.textContent='Richiesta ricevuta nella casella interna.';}catch(err){status.textContent='Invio non riuscito. Riprova oppure scrivici via email.';}finally{b.disabled=false;}});</script><p class="notice">La chat di assistenza è in preparazione.</p></div></section>
+<section id="help"><h2>AIUTO</h2><div class="card"><p>Per qualsiasi problema relativo al tuo abbonamento, per chiarimenti sui nostri servizi o sulla conversione dei crediti, puoi contattarci attraverso la piattaforma oppure scrivendo una mail all'indirizzo <a href="mailto:info7eveneleven@gmail.com">info7eveneleven@gmail.com</a>.</p></div><div class="card" id="passwordRecovery"><h3>NON RICORDI LA TUA PASSWORD?</h3><p>Inserisci l’email utilizzata per registrarti. Riceverai un link per creare una nuova password.</p><form id="helpResetForm"><label for="helpResetEmail">Indirizzo email</label><input type="email" id="helpResetEmail" required autocomplete="email"><button type="submit">INVIA ISTRUZIONI VIA EMAIL</button><p id="helpResetStatus" role="status" aria-live="polite"></p></form></div><h2 id="contacts">CONTATTI</h2><div class="card"><p>Per informazioni, richieste, chiarimenti o assistenza, potete contattarci attraverso:</p><p><strong>Email:</strong> <a style="color:#d4af37" href="mailto:info7eveneleven@gmail.com">info7eveneleven@gmail.com</a></p><p><strong>Chat di assistenza:</strong> servizio previsto 24 ore su 24, 7 giorni su 7.</p><p>Siamo a vostra disposizione per qualsiasi domanda riguardante i nostri servizi e le nostre iniziative.</p><form id="se-support-form"><label>Oggetto <input name="subject" required maxlength="150"></label><label>Messaggio <textarea name="message" required maxlength="4000"></textarea></label><button type="submit">INVIA RICHIESTA</button><p role="status" id="se-support-status"></p></form><script>document.getElementById('se-support-form').addEventListener('submit',async function(e){e.preventDefault();const f=this,b=f.querySelector('button'),status=document.getElementById('se-support-status');b.disabled=true;try{const {data}=await supabaseClient.auth.getSession();if(!data.session){status.textContent='Accedi al tuo account per inviare una richiesta.';return;}const {error}=await supabaseClient.from('support_inbox').insert({subject:f.elements.subject.value.trim(),message:f.elements.message.value.trim()});if(error)throw error;f.reset();status.textContent='Richiesta ricevuta nella casella interna.';}catch(err){status.textContent='Invio non riuscito. Riprova oppure scrivici via email.';}finally{b.disabled=false;}});</script><p class="notice">La chat di assistenza è in preparazione.</p></div></section>
 <footer>
 <h3>SEVEN ELEVEN</h3>
 <p>Powered by Sport&show business srl</p>
@@ -270,15 +276,17 @@ const el = id => document.getElementById(id);
 const msg = value => { el("authMessage").textContent = value; };
 let adminCheck=0;
 async function verifyAdmin(session){const check=++adminCheck;for(const id of ["admin","adminLink","adminButton"])el(id).hidden=true;if(!session)return;try{const {data,error}=await supabaseClient.auth.getUser();if(check!==adminCheck||error||data.user?.app_metadata?.role!=="admin")return;for(const id of ["admin","adminLink","adminButton"])el(id).hidden=false;}catch{}}
-let customerRequest=0;
+let customerRequest=0,profileActiveUser=null;
 function renderSession(session) {
   const request=++customerRequest;
+  profileActiveUser=session?.user?.id||null;
+  el("profilePublicSubscriptions").hidden=!!session;
   el("customerCode").textContent=session?"Caricamento…":"—";
   if(session)setTimeout(async()=>{try{const {data,error}=await supabaseClient.from("profiles").select("customer_code").eq("id",session.user.id).single();if(request===customerRequest)el("customerCode").textContent=error?"Non disponibile":data.customer_code;}catch{if(request===customerRequest)el("customerCode").textContent="Non disponibile";}},0);
   setTimeout(()=>verifyAdmin(session),0);
   el("sessionPanel").hidden = !session;
   el("authForms").hidden = !!session;
-  el("sessionEmail").textContent = session ? "Accesso effettuato: " + session.user.email : "";
+  el("sessionEmail").textContent = session?.user?.email || "";
   el("profileName").value = session?.user?.user_metadata?.full_name || "";
   el("loginForm").hidden = !!session;
   el("signupForm").hidden = !!session;
@@ -294,14 +302,69 @@ let walletRequest = 0;
 async function loadWallet(session) {
   const request = ++walletRequest;
   const fields = ["purchased_credits","bonus_credits","won_credits"];
-  fields.forEach(id => el(id).textContent = "—");
-  if (!session) return;
-  if(!supabaseClient)return;
-  const {data,error} = await supabaseClient.from("wallets").select(fields.join(",")).eq("user_id",session.user.id).single();
-  if (request !== walletRequest) return;
-  if (error) { msg("Portafoglio non disponibile: " + error.message); return; }
-  fields.forEach(id => el(id).textContent = String(data[id]));
+  const mirror = ["profilePurchased","profileBonus","profileWon"];
+  [...fields,...mirror,"profileCreditTotal"].forEach(id => el(id).textContent = "—");
+  el("profileWalletStatus").textContent = session ? "Caricamento…" : "";
+  if (!session || !supabaseClient) return;
+  try {
+    const {data,error} = await supabaseClient.from("wallets").select(fields.join(",")).eq("user_id",session.user.id).single();
+    if (request !== walletRequest) return;
+    if (error || !data) throw Error("Wallet unavailable");
+    const values=fields.map(id=>BigInt(data[id]));
+    fields.forEach((id,i)=>{const formatted=values[i].toLocaleString("it-IT");el(id).textContent=String(data[id]);el(mirror[i]).textContent=formatted;});
+    el("profileCreditTotal").textContent=values.reduce((sum,n)=>sum+n,0n).toLocaleString("it-IT")+" crediti";
+    el("profileWalletStatus").textContent="";
+  }catch{if(request===walletRequest)el("profileWalletStatus").textContent="Saldo non disponibile. Riprova.";}
 }
+let profileSubscriptionRequest=0,profileContactRequest=0;
+const profilePlanNames={daily:"Giornaliero",weekly:"Settimanale",monthly:"Mensile",quarterly:"Trimestrale",semiannual:"Semestrale",annual:"Annuale",premium:"Premium",platinum:"Platinum"};
+async function loadProfileSubscriptions(session){
+  const request=++profileSubscriptionRequest,out=el("profileSubscriptions");out.textContent=session?"Caricamento…":"—";
+  if(!session||!supabaseClient)return;
+  try{
+    const {data,error}=await supabaseClient.from("subscriptions").select("plan,status,activated_at,expires_at").eq("user_id",session.user.id).in("status",["active","pending"]).order("activated_at",{ascending:false});
+    if(request!==profileSubscriptionRequest)return;
+    if(error)throw error;
+    const valid=(data||[]).filter(row=>row.status==="active"&&row.expires_at&&Date.parse(row.expires_at)>Date.now());
+    const pending=(data||[]).filter(row=>row.status==="pending");
+    out.replaceChildren();
+    if(!valid.length){const p=document.createElement("p");p.textContent="Nessun abbonamento attivo.";out.append(p);}
+    for(const row of valid){const title=document.createElement("strong"),p=document.createElement("p");title.textContent=profilePlanNames[row.plan]||row.plan;p.append(title,document.createTextNode(" · Scadenza: "+new Date(row.expires_at).toLocaleString("it-IT")));out.append(p);}
+    if(pending.length){const p=document.createElement("p");p.className="notice";p.textContent="In attesa di conferma: "+pending.map(row=>profilePlanNames[row.plan]||row.plan).join(", ");out.append(p);}
+  }catch{if(request===profileSubscriptionRequest)out.textContent="Abbonamento non disponibile. Riprova.";}
+}
+async function loadProfileContacts(session){
+  const request=++profileContactRequest;
+  el("profileAddress").value="";el("profilePhone").value="";el("profileContactStatus").textContent=session?"Caricamento…":"";
+  const button=el("profileContactForm").querySelector("button");
+  button.disabled=!!session;el("profileAddress").disabled=!!session;el("profilePhone").disabled=!!session;
+  if(!session||!supabaseClient)return;
+  try{
+    const {data,error}=await supabaseClient.from("profile_contact_details").select("address,phone").eq("user_id",session.user.id).maybeSingle();
+    if(request!==profileContactRequest)return;
+    if(error)throw error;
+    el("profileAddress").value=data?.address||"";el("profilePhone").value=data?.phone||"";el("profileContactStatus").textContent="";
+    button.disabled=false;el("profileAddress").disabled=false;el("profilePhone").disabled=false;
+  }catch{if(request===profileContactRequest)el("profileContactStatus").textContent="Recapiti non disponibili. Ricarica il profilo.";}
+}
+el("profileContactForm").addEventListener("submit",async event=>{
+  event.preventDefault();const button=event.currentTarget.querySelector("button"),status=el("profileContactStatus");
+  const address=el("profileAddress").value.trim(),phone=el("profilePhone").value.trim();button.disabled=true;status.textContent="Salvataggio…";
+  const request=profileContactRequest,owner=profileActiveUser;
+  try{
+    const {data,error}=await supabaseClient.auth.getUser();if(error||!data.user||data.user.id!==owner||request!==profileContactRequest)throw Error("Session expired");
+    const result=await supabaseClient.from("profile_contact_details").upsert({user_id:data.user.id,address,phone},{onConflict:"user_id"});
+    if(result.error)throw result.error;
+    if(request===profileContactRequest)status.textContent="Recapiti salvati.";
+  }catch{if(request===profileContactRequest)status.textContent="Salvataggio non riuscito. Riprova.";}
+  finally{if(request===profileContactRequest)button.disabled=false;}
+});
+el("profileRefresh").addEventListener("click",async()=>{
+  const button=el("profileRefresh");button.disabled=true;
+  try{const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;await Promise.all([loadWallet(data.session),loadProfileSubscriptions(data.session)]);}
+  catch{el("profileWalletStatus").textContent="Aggiornamento non riuscito.";}
+  finally{button.disabled=false;}
+});
 el("personalInvite").addEventListener("click", async () => {
  const status=el("inviteStatus");
  try {
@@ -316,16 +379,16 @@ el("personalInvite").addEventListener("click", async () => {
 renderSession(null);
 supabaseClient?.auth.onAuthStateChange((_event, session) => {
   renderSession(session);
-  setTimeout(() => { loadWallet(session); loadCommunity(session); }, 0);
+  setTimeout(() => { loadWallet(session); loadProfileSubscriptions(session); loadProfileContacts(session); loadCommunity(session); }, 0);
 });
 if(supabaseClient){
   supabaseClient.auth.getUser().then(({data,error})=>{
     if(error || !data.user){
       renderSession(null);
-      loadWallet(null);
+      loadWallet(null);loadProfileSubscriptions(null);loadProfileContacts(null);
       loadCommunity(null);
     }
-  }).catch(()=>{renderSession(null);loadWallet(null);loadCommunity(null);});
+  }).catch(()=>{renderSession(null);loadWallet(null);loadProfileSubscriptions(null);loadProfileContacts(null);loadCommunity(null);});
 }
 async function submitAuth(event, action) {
   event.preventDefault();
@@ -380,7 +443,7 @@ function bindResendSignup(buttonId,emailId,statusId){el(buttonId).addEventListen
 bindResendSignup("resendSignup","signupEmail","resendStatus");
 bindResendSignup("freeResendSignup","freeSignupEmail","freeSignupStatus");
 if(seEmailLinkError){
-  setTimeout(()=>{go("account");msg("Il collegamento email non è valido o è scaduto. Richiedi un nuovo messaggio dall'area personale.");},0);
+  setTimeout(()=>{go("account");msg("Il collegamento email non è valido o è scaduto. Richiedi un nuovo messaggio dal tuo profilo.");},0);
 }else if(seEmailConfirmation && supabaseClient){
   let seConfirmationHandled=false;
   async function seFinishConfirmation(session){
@@ -402,18 +465,40 @@ el("profileForm").addEventListener("submit", event => submitAuth(event, async ()
  if(error) throw error;
  msg("Profilo aggiornato.");
 }));
-el("passwordChangeForm").addEventListener("submit", event => submitAuth(event, async () => {
- const {error}=await supabaseClient.auth.updateUser({password:el("newPassword").value});
- if(error) throw error;
- el("passwordChangeForm").reset();msg("Password aggiornata.");
-}));
-el("resetPasswordButton").addEventListener("click", async () => {
- const email=el("loginEmail").value.trim(),button=el("resetPasswordButton");
- if(!email || !el("loginEmail").checkValidity()){msg("Inserisci un indirizzo email valido.");return;}
- button.disabled=true;
- try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;msg("Se l’indirizzo è registrato, riceverai le istruzioni via email.");}catch(e){msg("Invio non riuscito. Riprova più tardi.");}finally{button.disabled=false;}
+let passwordRecoveryMode=false;
+el("passwordChangeForm").addEventListener("submit",async event=>{
+  event.preventDefault();const btn=event.currentTarget.querySelector("button"),status=el("passwordStatus"),password=el("newPassword").value;
+  if(password!==el("confirmNewPassword").value){status.textContent="Le password non coincidono.";return;}
+  btn.disabled=true;status.textContent="Aggiornamento…";
+  try{
+    const {error}=await supabaseClient.auth.updateUser({password});if(error)throw error;
+    el("passwordChangeForm").reset();
+    if(passwordRecoveryMode){
+      passwordRecoveryMode=false;
+      const {error:logoutError}=await supabaseClient.auth.signOut();
+      if(logoutError){status.textContent="Password aggiornata. Esci e accedi di nuovo.";return;}
+      go("account");msg("Password aggiornata. Accedi con la nuova password.");
+    }else{status.textContent="Password aggiornata.";msg("Password aggiornata.");}
+  }catch{status.textContent="Cambio password non riuscito. Riprova o richiedi il recupero via email.";}
+  finally{btn.disabled=false;}
 });
-supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"&&session){setTimeout(()=>{go("account");el("newPassword").focus();msg("Inserisci una nuova password.");},0);}});
+el("resetPasswordButton").addEventListener("click",()=>{
+  el("helpResetEmail").value=el("loginEmail").value.trim();go("help");el("passwordRecovery").scrollIntoView({block:"start"});el("helpResetEmail").focus();
+});
+el("helpResetForm").addEventListener("submit",async event=>{
+  event.preventDefault();const button=event.currentTarget.querySelector("button"),status=el("helpResetStatus"),email=el("helpResetEmail").value.trim();
+  if(!el("helpResetEmail").checkValidity())return;
+  button.disabled=true;status.textContent="Richiesta in corso…";
+  try{
+    if(!supabaseClient)throw Error("Unavailable");
+    const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;
+    status.textContent="Se l’indirizzo è registrato, ti abbiamo inviato le istruzioni per creare una nuova password. Controlla anche lo spam.";
+  }catch{status.textContent="Invio non riuscito. Riprova più tardi.";}
+  finally{button.disabled=false;}
+});
+function openPasswordRecovery(session){if(!session)return;passwordRecoveryMode=true;setTimeout(()=>{go("account");el("passwordChangeForm").scrollIntoView({block:"start"});el("newPassword").focus();msg("Inserisci e conferma la nuova password.");el("passwordStatus").textContent="Inserisci e conferma la nuova password.";},0);}
+supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY")openPasswordRecovery(session);});
+if(seAuthReturn.get("type")==="recovery"&&!seEmailLinkError&&supabaseClient){supabaseClient.auth.getSession().then(({data,error})=>{if(!error&&data.session&&!passwordRecoveryMode)openPasswordRecovery(data.session);}).catch(()=>{});}
 el("logoutButton").addEventListener("click", async () => {
   try { const {error} = await supabaseClient.auth.signOut(); if(error) throw error; msg("Disconnessione effettuata."); } catch(error) { msg("Errore: "+error.message); }
 });
