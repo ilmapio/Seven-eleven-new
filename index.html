@@ -53,7 +53,10 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <details id="mainMenu"><summary>☰ MENU</summary><nav aria-label="Menu principale" class="se-menu-nav">
 <div style="width:100%;display:flex;justify-content:center"><a href="#home">Home</a></div>
-<a href="#about">Chi siamo</a>
+<details class="se-submenu" id="aboutSubmenu" name="se-menu-group"><summary>Chi siamo</summary><div class="se-submenu-links">
+<a href="#about">Presentazione</a>
+<a href="#history">La storia</a>
+</div></details>
 <details class="se-submenu" id="analysisSubmenu" name="se-menu-group"><summary>Analisi</summary><div class="se-submenu-links">
 <a href="#analysis" data-menu-focus="se-calendar">Analisi sul campionato</a>
 <a href="#analysis" data-menu-focus="analysisNational">Analisi sulla nazionale italiana</a>
@@ -311,6 +314,8 @@ menu.addEventListener("click",event=>{
 </section>
 
 <section id="about"><h2>CHI SIAMO</h2><div class="card"><p><strong>Progetto ideato da Sport e Show Business SRL</strong><br>Sede: Milano, Via della Chiesa Rossa.<br><strong>Presidente di Seven Eleven: Massimo Falqui Massidda.</strong></p><p>Per trasparenza, durante il pagamento tramite bunq può comparire il nominativo Massimo Falqui Massidda.</p><p>SEVEN ELEVEN è un'associazione culturale no profit che, con il supporto di Mazzola Communication, si occupa di analizzare, approfondire e commentare gli eventi sportivi riguardanti il mondo del calcio.</p><p>Informiamo i nostri utenti, li rendiamo partecipi e condividiamo con loro esperienze, conoscenze e cultura calcistica.</p><p>Offriamo inoltre un servizio di consulenza dedicato ai bambini delle scuole calcio e alle loro famiglie, con l'obiettivo di aiutarli a evitare errori e accompagnarli nel miglior percorso di crescita sportiva e personale.</p><p>Il nostro contributo vuole andare oltre lo sport: aiutare chi sta bene a crescere e sostenere chi sta male o si trova in difficoltà, devolvendo integralmente i nostri profitti in beneficenza.</p><p><strong>La nostra passione è il calcio. La nostra missione è aiutare gli altri.</strong></p></div></section>
+<section id="history"><h2>LA STORIA</h2><div class="card"><p class="notice">Contenuti in preparazione.</p></div></section>
+
 
 <section id="account">
 <h2>IL MIO PROFILO</h2><a id="profilePublicSubscriptions" class="payment-link" href="#subscriptions">ABBONAMENTI</a><p id="authMessage" role="status" aria-live="polite"></p><div id="sessionPanel" hidden>
