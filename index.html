@@ -60,7 +60,12 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <a href="#consultNutrition">Dieta sportiva</a>
 <a href="#consultTraining">Preparazione atletica</a>
 <a href="#consultCareer">Suggerimenti carriera</a>
-<a href="#youthAssessment">Ottieni valutazione per tuo figlio</a>
+<details class="se-evaluation-menu" id="evaluationSubmenu"><summary>Ottieni valutazione per tuo figlio</summary><div class="se-evaluation-links">
+<a href="#youthAssessment" data-menu-focus="assessmentInterest" data-assessment-plan="standard">Consulenza standard — 50 crediti</a>
+<a href="#youthAssessment" data-menu-focus="assessmentInterest" data-assessment-plan="advanced">Valutazione approfondita — 100 crediti</a>
+<a href="#youthAssessment" data-menu-focus="assessmentInterest" data-assessment-plan="manager">Affidaci tuo figlio — 250 crediti (iscrizione)</a>
+</div></details>
+<a href="#chat" data-menu-focus="chatAvailability" data-menu-auth>Chatta con noi</a>
 </div></details>
 <a href="#quiz">Quiz</a>
 <details class="se-submenu" id="profileSubmenu" name="se-menu-group"><summary>Il mio profilo</summary><div class="se-submenu-links">
@@ -92,16 +97,21 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 #mainMenu .se-submenu-links a:hover,#mainMenu .se-submenu-links a:focus-visible{background:#39311c;color:#fff}
 #mainMenu .se-submenu-links a[hidden]{display:none!important}
 @media(max-width:600px){#mainMenu .se-menu-nav{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:420px;margin:auto}#mainMenu .se-menu-nav>a{text-align:left;padding:12px;border-bottom:1px solid #45402c}#mainMenu .se-submenu-links{min-width:0}#mainMenu .se-submenu>summary{border-bottom:1px solid #45402c}}
+#mainMenu .se-evaluation-menu{border-top:1px solid #45402c}
+#mainMenu .se-evaluation-menu>summary{padding:10px 12px;cursor:pointer;color:#f5e4ad}
+#mainMenu .se-evaluation-links{padding-left:12px;background:#28251c}
+#mainMenu .se-evaluation-links a{font-size:.92em;max-width:290px}
 </style>
 <script>
 (function(){
 const menu=document.getElementById("mainMenu"),groups=[...menu.querySelectorAll(".se-submenu")];
-for(const group of groups){group.addEventListener("toggle",()=>{if(group.open)for(const other of groups)if(other!==group)other.open=false;});}
+for(const group of groups){group.addEventListener("toggle",()=>{if(group.open){for(const other of groups)if(other!==group)other.open=false;}else{const nested=group.querySelector(".se-evaluation-menu");if(nested)nested.open=false;}});}
 menu.addEventListener("toggle",()=>{if(!menu.open){for(const group of groups)group.open=false;const artMenu=document.querySelector('a.art-hotspot[href="#mainMenu"]');if(artMenu)artMenu.setAttribute("aria-expanded","false");}});
 menu.addEventListener("click",event=>{
  const link=event.target.closest("a[data-menu-focus]");if(!link)return;
  event.preventDefault();event.stopPropagation();
  let route=link.hash.slice(1),target=link.dataset.menuFocus;
+ if(link.dataset.assessmentPlan&&window.seSelectAssessmentPlan)window.seSelectAssessmentPlan(link.dataset.assessmentPlan);
  const gated=link.hasAttribute("data-menu-auth")&&document.getElementById("sessionPanel").hidden;
  if(gated){route="account";target="authForms";}
  const scrollToTarget=()=>{const node=document.getElementById(target);if(node&&!node.closest("[hidden]"))node.scrollIntoView({block:"start"});if(gated){document.getElementById("authMessage").textContent="Accedi o registrati per consultare questa sezione del tuo profilo.";document.getElementById("loginEmail").focus({preventScroll:true});}};
@@ -125,7 +135,26 @@ menu.addEventListener("click",event=>{
 <section id="consultNutrition"><h2>DIETA SPORTIVA</h2><div class="card"><p>Richiedi informazioni sulla consulenza per l’alimentazione sportiva. Per un piano alimentare personalizzato, rivolgiti a un professionista qualificato.</p><button type="button" class="consult-request" data-consult-subject="DIETA SPORTIVA">RICHIEDI INFORMAZIONI</button></div></section>
 <section id="consultTraining"><h2>PREPARAZIONE ATLETICA</h2><div class="card"><p>Richiedi informazioni sulla preparazione atletica nel calcio.</p><button type="button" class="consult-request" data-consult-subject="PREPARAZIONE ATLETICA">RICHIEDI INFORMAZIONI</button></div></section>
 <section id="consultCareer"><h2>SUGGERIMENTI CARRIERA</h2><div class="card"><p>Richiedi informazioni sull’orientamento e sulle possibili scelte del percorso calcistico.</p><button type="button" class="consult-request" data-consult-subject="SUGGERIMENTI CARRIERA">RICHIEDI INFORMAZIONI</button></div></section>
-<section id="youthAssessment"><div class="card"><h2>OTTIENI VALUTAZIONE PER TUO FIGLIO</h2><p>Un servizio di analisi calcistica dedicato ai giovani calciatori e alle loro famiglie.</p><p>La valutazione prevede una scheda tecnica e un video di massimo 15 minuti.</p><form id="assessmentInterest"><label for="assessmentAge">Età del calciatore</label><input id="assessmentAge" type="number" min="5" max="21" required><label for="assessmentRole">Ruolo</label><input id="assessmentRole" maxlength="80" required><label><input type="checkbox" id="assessmentConsent" required style="width:auto"> Sono maggiorenne e, se il calciatore è minorenne, sono il suo genitore o tutore autorizzato.</label><p class="notice">Non inviare nomi, documenti o video di minori via email. Le modalità di invio riservato del video saranno comunicate prima della valutazione.</p><button type="submit">RICHIEDI INFORMAZIONI</button><p id="assessmentStatus" role="status"></p></form><hr><form id="assessmentUpload"><h3>INVIO VIDEO RISERVATO</h3><p>Accedi al tuo account per caricare un video (massimo 15 minuti e 50 MB).</p><label for="assessmentVideo">Filmato</label><input id="assessmentVideo" type="file" accept="video/mp4,video/webm,video/quicktime" required><label><input id="videoConsent" type="checkbox" required style="width:auto"> Confermo di essere maggiorenne e di avere le autorizzazioni necessarie per condividere il filmato.</label><button type="submit">CARICA VIDEO</button><p id="uploadStatus" role="status"></p></form></div></section>
+<section id="youthAssessment"><h2>OTTIENI VALUTAZIONE PER TUO FIGLIO</h2>
+<div class="grid" id="assessmentOffers">
+<div class="card"><h3>CONSULENZA STANDARD</h3><p class="price">50 crediti</p><p>Consigli generali per orientare il percorso calcistico di tuo figlio.</p><button type="button" class="assessment-select" data-plan="standard">SCEGLI STANDARD</button></div>
+<div class="card"><h3>VALUTAZIONE APPROFONDITA</h3><p class="price">100 crediti</p><ul style="text-align:left"><li>Consulenza standard inclusa.</li><li>Analisi di un video di 15–20 secondi.</li><li>Consigli mirati alla situazione e ai miglioramenti tecnici.</li><li>Suggerimenti per allenamenti supplementari.</li><li>Orientamento alimentare sportivo; l'eventuale dieta personalizzata va definita con un professionista sanitario qualificato.</li></ul><button type="button" class="assessment-select" data-plan="advanced">SCEGLI APPROFONDITA</button></div>
+<div class="card"><h3>AFFIDACI TUO FIGLIO</h3><p><strong>Penseremo noi a guidarlo.</strong></p><p class="price">250 crediti</p><p>Quota d’iscrizione per la valutazione manageriale con Riccardo Mazzola.</p><p>Include integralmente la consulenza standard e la valutazione approfondita. Valuteremo se possiamo seguire il ragazzo a livello manageriale. In caso di esito positivo, comunicheremo separatamente le condizioni economiche per l'incarico a tempo pieno.</p><p class="notice">L’iscrizione non garantisce la presa in carico.</p><button type="button" class="assessment-select" data-plan="manager">SCEGLI VALUTAZIONE MANAGERIALE</button></div>
+</div>
+<div class="card" id="assessmentFormCard"><h3>COMPILA LA SCHEDA</h3>
+<form id="assessmentInterest"><label for="assessmentPlan">Servizio richiesto</label><select id="assessmentPlan" required><option value="standard">Consulenza standard — 50 crediti</option><option value="advanced">Valutazione approfondita — 100 crediti</option><option value="manager">Valutazione manageriale — iscrizione 250 crediti</option></select>
+<p id="assessmentCost" class="price" aria-live="polite">50 crediti</p>
+<label for="assessmentAge">Età del calciatore</label><input id="assessmentAge" type="number" min="5" max="21" required>
+<label for="assessmentRole">Ruolo</label><input id="assessmentRole" maxlength="80" required placeholder="Es. centrocampista">
+<label for="assessmentFoot">Piede preferito (facoltativo)</label><select id="assessmentFoot"><option value="">Non indicato</option><option>Destro</option><option>Sinistro</option><option>Entrambi</option></select>
+<label for="assessmentGoal">Aspetti calcistici da approfondire (facoltativo)</label><textarea id="assessmentGoal" maxlength="500" rows="3" placeholder="Indica solo gli aspetti sportivi, senza dati identificativi o sanitari."></textarea>
+<div id="assessmentVideoGroup" hidden><h3>INVIA UN VIDEO RISERVATO</h3><p>Durata: da 15 a 20 secondi. MP4, WebM o MOV, massimo 50 MB. Inquadra soltanto il ragazzo autorizzato; evita immagini di altri minori.</p><label for="assessmentVideo">Filmato</label><input id="assessmentVideo" type="file" accept="video/mp4,video/webm,video/quicktime" disabled></div>
+<label><input type="checkbox" id="assessmentConsent" required style="width:auto"> Sono maggiorenne e, se il calciatore è minorenne, sono il suo genitore o tutore autorizzato; autorizzo l’invio dei dati e dell'eventuale video per questa richiesta di valutazione.</label>
+<p class="notice">Scheda e video vengono conservati in un archivio riservato. Non inserire nomi, documenti o dati sanitari. Accedi al tuo profilo per inviare la richiesta.</p>
+<p class="notice">La richiesta viene registrata in attesa di conferma; al momento non viene effettuato un addebito automatico.</p>
+<button type="submit">INVIA RICHIESTA DI CONSULENZA</button><p id="assessmentStatus" role="status" aria-live="polite"></p>
+</form><a class="payment-link" href="#account">ACCEDI AL MIO PROFILO</a></div>
+</section>
 <section id="games">
 <h2>LE SFIDE SEVEN ELEVEN</h2>
 <div class="grid">
@@ -287,7 +316,7 @@ menu.addEventListener("click",event=>{
 </div>
 </section>
 
-<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><h3>Richieste di abbonamento</h3><div id="se-push-settings" class="card" hidden><h3>Notifiche push sul telefono</h3><p>Attiva le notifiche su questo dispositivo per ricevere le richieste anche quando il sito è chiuso.</p><button type="button" id="se-push-enable">ATTIVA NOTIFICHE PUSH</button><button type="button" id="se-push-test" hidden>INVIA NOTIFICA DI PROVA</button><button type="button" id="se-push-disable" hidden>DISATTIVA SU QUESTO DISPOSITIVO</button><p id="se-push-status" role="status" aria-live="polite"></p></div><p>Le richieste vengono controllate automaticamente. Conferma solo dopo aver verificato il pagamento reale; non accreditare una seconda volta dal portafoglio.</p><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" id="loadSubscriptions">AGGIORNA RICHIESTE</button><button type="button" id="confirmedSubscriptions">RICHIESTE CONFERMATE</button><button type="button" id="cancelSubscription" disabled style="background:#a51d24;color:#fff">ANNULLA RICHIESTA SELEZIONATA</button></div><p id="subscriptionReceipt" role="alert" aria-live="assertive" style="font-weight:bold"></p><p id="adminSubscriptionStatus" role="status" aria-live="polite"></p><div id="adminSubscriptionList"></div><h3>Accrediti acquistati per consulenza</h3><button type="button" id="loadCreditWallets">CARICA PORTAFOGLI</button><form id="manualCreditForm"><label for="creditUser">Utente</label><select id="creditUser" required></select><label for="creditAmount">Importo ricevuto in euro (minimo 5)</label><input id="creditAmount" type="number" min="5" step="1" required><label for="creditReference">Riferimento univoco del pagamento</label><input id="creditReference" maxlength="200" required><button type="submit">ACCREDITA DOPO VERIFICA</button></form><p id="manualCreditStatus" role="status"></p><h3>Donazioni ricevute</h3><form id="confirmedDonationForm"><label for="donationAmount">Importo ricevuto (€)</label><input id="donationAmount" type="number" min="1.00" step="0.01" required><label for="donationBeneficiary">Ente destinatario</label><select id="donationBeneficiary" required><option value="">Seleziona</option><option>Fondazione Umberto Veronesi</option><option>Fondazione Stefano Borgonovo</option><option>Associazione Bruno Beatrice</option><option>EMERGENCY</option><option>UNICEF</option></select><label for="donationReference">Riferimento pagamento verificato</label><input id="donationReference" maxlength="200" required><button type="submit">REGISTRA DONAZIONE CONFERMATA</button></form><p id="adminDonationStatus" role="status"></p><button onclick="go('community')">COMMUNITY</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
+<section id="admin" hidden><h2>AREA AMMINISTRATORE</h2><div class="card"><p>Accesso amministratore verificato.</p><h3>Richieste di abbonamento</h3><div id="se-push-settings" class="card" hidden><h3>Notifiche push sul telefono</h3><p>Attiva le notifiche su questo dispositivo per ricevere le richieste anche quando il sito è chiuso.</p><button type="button" id="se-push-enable">ATTIVA NOTIFICHE PUSH</button><button type="button" id="se-push-test" hidden>INVIA NOTIFICA DI PROVA</button><button type="button" id="se-push-disable" hidden>DISATTIVA SU QUESTO DISPOSITIVO</button><p id="se-push-status" role="status" aria-live="polite"></p></div><p>Le richieste vengono controllate automaticamente. Conferma solo dopo aver verificato il pagamento reale; non accreditare una seconda volta dal portafoglio.</p><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" id="loadSubscriptions">AGGIORNA RICHIESTE</button><button type="button" id="confirmedSubscriptions">RICHIESTE CONFERMATE</button><button type="button" id="cancelSubscription" disabled style="background:#a51d24;color:#fff">ANNULLA RICHIESTA SELEZIONATA</button></div><p id="subscriptionReceipt" role="alert" aria-live="assertive" style="font-weight:bold"></p><p id="adminSubscriptionStatus" role="status" aria-live="polite"></p><div id="adminSubscriptionList"></div><div class="card" id="adminAssessmentPanel"><h3>Richieste di consulenza e valutazione</h3><button type="button" id="adminAssessmentRefresh">AGGIORNA RICHIESTE</button><p id="adminAssessmentStatus" role="status"></p><div id="adminAssessmentList"></div></div><h3>Accrediti acquistati per consulenza</h3><button type="button" id="loadCreditWallets">CARICA PORTAFOGLI</button><form id="manualCreditForm"><label for="creditUser">Utente</label><select id="creditUser" required></select><label for="creditAmount">Importo ricevuto in euro (minimo 5)</label><input id="creditAmount" type="number" min="5" step="1" required><label for="creditReference">Riferimento univoco del pagamento</label><input id="creditReference" maxlength="200" required><button type="submit">ACCREDITA DOPO VERIFICA</button></form><p id="manualCreditStatus" role="status"></p><h3>Donazioni ricevute</h3><form id="confirmedDonationForm"><label for="donationAmount">Importo ricevuto (€)</label><input id="donationAmount" type="number" min="1.00" step="0.01" required><label for="donationBeneficiary">Ente destinatario</label><select id="donationBeneficiary" required><option value="">Seleziona</option><option>Fondazione Umberto Veronesi</option><option>Fondazione Stefano Borgonovo</option><option>Associazione Bruno Beatrice</option><option>EMERGENCY</option><option>UNICEF</option></select><label for="donationReference">Riferimento pagamento verificato</label><input id="donationReference" maxlength="200" required><button type="submit">REGISTRA DONAZIONE CONFERMATA</button></form><p id="adminDonationStatus" role="status"></p><button onclick="go('community')">COMMUNITY</button><p><a style="color:#d4af37" href="https://supabase.com/dashboard/project/yprzyibumflsqzailalm/auth/users" target="_blank" rel="noopener noreferrer">GESTIONE UTENTI — SUPABASE</a></p></div></section>
 <section id="referFriend"><h2>PORTA UN AMICO</h2><div class="card"><p>Se ti piace il nostro sito, invita i tuoi amici e condividi con loro la passione per il calcio e la solidarietà.</p><p>Il progetto prevede 3 crediti omaggio per il tuo amico alla prima registrazione gratuita e 10 crediti bonus non convertibili per te dopo la conferma del suo primo abbonamento.</p><p>Utilizza il tuo link personale per invitare amici e parenti a entrare nella community SEVEN ELEVEN.</p><p><strong>Più siamo, più possiamo aiutare.</strong></p><button type="button" id="personalInvite">INVITA UN AMICO</button><p id="inviteStatus" role="status"></p></div></section>
 
 <section id="quiz"><h2>QUIZ – Divertirsi per aiutare</h2><div class="card"><p>I nostri quiz nascono per farvi divertire e vivere il calcio in modo diverso, riportandovi alle emozioni degli anni Ottanta e alla tradizione della vecchia schedina del Totocalcio.</p><p>Un modo per mettere alla prova la vostra conoscenza del calcio, condividere la vostra passione e contribuire a una causa importante.</p><p>Tutti i proventi saranno devoluti integralmente in beneficenza.</p><p>Il progetto prevede la possibilità di ottenere crediti da destinare a donazioni per aiutare le persone in difficoltà, oltre a premi come vacanze al mare, omaggi e regali a sorpresa, secondo il regolamento delle iniziative.</p><p>Inoltre, proponiamo qualcosa di assolutamente originale: i Testa a Testa (Head to Head) e i Doppi Incrociati (Team Challenge), pensati per misurarvi con i vostri amici e parenti, individualmente o in coppia, condividendo la passione per il calcio e lo spirito della competizione.</p><p class="notice">Le sfide non sono ancora attive.</p><p><strong>Divertirsi, condividere la passione per il calcio e aiutare chi ne ha bisogno.</strong></p><button onclick="go('games')">SCOPRI LE SFIDE</button></div></section>
@@ -598,33 +627,44 @@ refreshDonationCounter();
 setInterval(refreshDonationCounter,60000);
 </script>
 <script>
-document.getElementById("assessmentInterest").addEventListener("submit",event=>{
- event.preventDefault();
- const age=document.getElementById("assessmentAge").value,role=document.getElementById("assessmentRole").value;
- const body="Buongiorno, desidero informazioni sul servizio di valutazione calcistica.\nEtà: "+age+"\nRuolo: "+role+"\nVorrei conoscere le modalità di invio riservato del video (max 15 minuti).";
- location.href="mailto:info7eveneleven@gmail.com?subject="+encodeURIComponent("Richiesta informazioni valutazione calcistica")+"&body="+encodeURIComponent(body);
- document.getElementById("assessmentStatus").textContent="Completa l’invio nel tuo programma di posta.";
-});
-</script>
-<script>
-document.getElementById("assessmentUpload").addEventListener("submit",async event=>{
- event.preventDefault();
- const status=document.getElementById("uploadStatus"),button=event.currentTarget.querySelector("button"),file=document.getElementById("assessmentVideo").files[0];
- button.disabled=true;
+(function(){
+const form=document.getElementById("assessmentInterest"),plan=document.getElementById("assessmentPlan"),video=document.getElementById("assessmentVideo"),group=document.getElementById("assessmentVideoGroup"),status=document.getElementById("assessmentStatus");
+const costs={standard:50,advanced:100,manager:250};
+function setPlan(value){if(!Object.hasOwn(costs,value))return;plan.value=value;document.getElementById("assessmentCost").textContent=costs[value]+" crediti"+(value==="manager"?" — quota d’iscrizione":"");const needed=value!=="standard";group.hidden=!needed;video.disabled=!needed;video.required=needed;if(!needed)video.value="";}
+window.seSelectAssessmentPlan=setPlan;
+plan.addEventListener("change",()=>setPlan(plan.value));
+document.querySelectorAll(".assessment-select").forEach(button=>button.addEventListener("click",()=>{setPlan(button.dataset.plan);form.scrollIntoView({block:"start"});}));
+setPlan(plan.value);
+function checkDuration(file){return new Promise((resolve,reject)=>{const v=document.createElement("video"),url=URL.createObjectURL(file);let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);const duration=v.duration;URL.revokeObjectURL(url);ok?resolve(duration):reject(Error("Impossibile verificare la durata del video."));};const timer=setTimeout(()=>finish(false),15000);v.preload="metadata";v.onloadedmetadata=()=>finish(true);v.onerror=()=>finish(false);v.src=url;});}
+form.addEventListener("submit",async event=>{
+ event.preventDefault();const button=form.querySelector('button[type="submit"]'),selected=plan.value,age=Number(document.getElementById("assessmentAge").value),role=document.getElementById("assessmentRole").value.trim(),foot=document.getElementById("assessmentFoot").value,goal=document.getElementById("assessmentGoal").value.trim(),file=video.files[0];button.disabled=true;
+ let path=null,requestId=null,owner=null,submitted=false,uploaded=false;
  try{
- const {data,error}=await supabaseClient.auth.getUser();
- if(error||!data.user)throw Error("Accedi prima di caricare il video.");
- const extensions={"video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"};
- if(!file||!extensions[file.type]||file.size>52428800)throw Error("Seleziona un video MP4, WebM o MOV di massimo 50 MB.");
- const duration=await new Promise((resolve,reject)=>{const v=document.createElement("video"),url=URL.createObjectURL(file);const finish=(ok)=>{clearTimeout(timer);URL.revokeObjectURL(url);ok?resolve(v.duration):reject(Error("Impossibile verificare la durata."));};const timer=setTimeout(()=>finish(false),15000);v.preload="metadata";v.onloadedmetadata=()=>finish(true);v.onerror=()=>finish(false);v.src=url;});
- if(!Number.isFinite(duration)||duration>900||duration<=0)throw Error("Durata massima: 15 minuti.");
- status.textContent="Caricamento in corso…";
- const path=data.user.id+"/"+crypto.randomUUID()+"."+extensions[file.type];
- const result=await supabaseClient.storage.from("assessment-videos").upload(path,file,{contentType:file.type,upsert:false});
- if(result.error)throw result.error;
- status.textContent="Video caricato nell’archivio riservato.";event.target.reset();
- }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+  if(!supabaseClient)throw Error("Servizio non disponibile. Riprova.");
+  const {data,error}=await supabaseClient.auth.getUser();if(error||!data.user)throw Error("Accedi al tuo profilo prima di inviare la richiesta.");
+  owner=data.user.id;requestId=crypto.randomUUID();
+  if(!Object.hasOwn(costs,selected)||!Number.isInteger(age)||age<5||age>21||!role||!document.getElementById("assessmentConsent").checked)throw Error("Completa la scheda e conferma l'autorizzazione.");
+  if(selected!=="standard"){
+    const extensions={"video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"};
+    if(!file||!extensions[file.type]||file.size>52428800)throw Error("Seleziona un video MP4, WebM o MOV di massimo 50 MB.");
+    status.textContent="Controllo della durata del video…";const duration=await checkDuration(file);
+    if(!Number.isFinite(duration)||duration<15||duration>20)throw Error("Il video deve durare tra 15 e 20 secondi.");
+    path=owner+"/"+requestId+"."+extensions[file.type];status.textContent="Invio del video nell’archivio riservato…";
+    const upload=await supabaseClient.storage.from("assessment-videos").upload(path,file,{contentType:file.type,upsert:false});if(upload.error)throw Error("Caricamento non riuscito. Riprova.");uploaded=true;
+  }
+  status.textContent="Registrazione della richiesta…";
+  const request=await supabaseClient.from("youth_assessment_requests").insert({id:requestId,user_id:owner,plan:selected,player_age:age,player_role:role,dominant_foot:foot,goal,video_path:path});
+  if(request.error){
+    const checked=await supabaseClient.from("youth_assessment_requests").select("id").eq("id",requestId).maybeSingle();
+    if(checked.error)throw Error("Invio non verificabile. Contatta l’assistenza indicando il riferimento: "+requestId);
+    if(!checked.data){if(uploaded)await supabaseClient.storage.from("assessment-videos").remove([path]);throw Error("Richiesta non registrata. Riprova.");}
+  }
+  submitted=true;form.reset();setPlan("standard");
+  status.textContent="Richiesta registrata: "+requestId+". In attesa di conferma. Nessun credito addebitato automaticamente.";
+ }catch(e){if(!submitted)status.textContent=e.message||"Invio non riuscito.";}
+ finally{button.disabled=false;}
 });
+})();
 </script>
 <script>document.querySelectorAll('.cause-icon').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.cause-icon').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!open));}));document.addEventListener('click',e=>{if(!e.target.closest('.cause-icon'))document.querySelectorAll('.cause-icon').forEach(x=>x.setAttribute('aria-expanded','false'));});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.cause-icon').forEach(x=>x.setAttribute('aria-expanded','false'));});</script><nav id="official-social-links" aria-label="Canali social ufficiali" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:20px"><a href="https://youtube.com/@7evenelevenchannel-i9z" target="_blank" rel="noopener noreferrer" style="color:#d4af37">YouTube</a><a href="https://www.instagram.com/7eveneleven2026/" target="_blank" rel="noopener noreferrer" style="color:#d4af37">Instagram</a><a href="https://www.tiktok.com/@7eveneleven7" target="_blank" rel="noopener noreferrer" style="color:#d4af37">TikTok</a><a href="https://t.me/Sevenelevensport" target="_blank" rel="noopener noreferrer" style="color:#d4af37">Telegram</a><a href="https://www.facebook.com/share/1E2TmPw8L5/" target="_blank" rel="noopener noreferrer" style="color:#d4af37">Facebook</a></nav>
 <script>
@@ -842,4 +882,31 @@ document.addEventListener("click",event=>{
  form.elements.subject.value=button.dataset.consultSubject;
  setTimeout(()=>{form.scrollIntoView({block:"start"});form.elements.message.focus({preventScroll:true});},100);
 });
+</script><script>
+(function(){
+const button=document.getElementById("adminAssessmentRefresh"),status=document.getElementById("adminAssessmentStatus"),list=document.getElementById("adminAssessmentList");
+const labels={standard:"Consulenza standard",advanced:"Valutazione approfondita",manager:"Iscrizione per valutazione manageriale"};
+let seq=0;
+button.addEventListener("click",async()=>{
+ const request=++seq;button.disabled=true;list.replaceChildren();status.textContent="Caricamento…";
+ try{
+  const {data:auth,error:authError}=await supabaseClient.auth.getUser();if(authError||auth.user?.app_metadata?.role!=="admin")throw Error("Non autorizzato");
+  const {data,error}=await supabaseClient.from("youth_assessment_requests").select("id,user_id,plan,cost_credits,player_age,player_role,dominant_foot,goal,video_path,status,created_at").order("created_at",{ascending:false}).limit(50);if(error)throw error;
+  if(request!==seq)return;
+  status.textContent=data.length?data.length+" richieste in attesa di valutazione.":"Nessuna richiesta.";
+  for(const row of data){
+   const card=document.createElement("div");card.className="card";
+   const h=document.createElement("h4");h.textContent=(labels[row.plan]||row.plan)+" — "+row.cost_credits+" crediti";card.append(h);
+   for(const value of ["Richiesta: "+row.id,"Cliente: "+row.user_id,"Età: "+row.player_age+" · Ruolo: "+row.player_role,"Piede preferito: "+(row.dominant_foot||"non indicato"),"Aspetti sportivi: "+(row.goal||"non indicati"),"Data: "+new Date(row.created_at).toLocaleString("it-IT"),"In attesa di conferma — nessun addebito automatico"]){const p=document.createElement("p");p.textContent=value;card.append(p);}
+   if(row.video_path){
+    const show=document.createElement("button"),result=document.createElement("p");show.type="button";show.textContent="GENERA LINK VIDEO RISERVATO";
+    show.addEventListener("click",async()=>{show.disabled=true;result.textContent="Caricamento…";try{const {data,error}=await supabaseClient.storage.from("assessment-videos").createSignedUrl(row.video_path,60);if(error||!data?.signedUrl)throw Error("Non disponibile");const link=document.createElement("a");link.href=data.signedUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Apri video (link valido 60 secondi)";result.replaceChildren(link);}catch{result.textContent="Video non disponibile.";}finally{show.disabled=false;}});
+    card.append(show,result);
+   }
+   list.append(card);
+  }
+ }catch{if(request===seq)status.textContent="Richieste non disponibili o accesso non autorizzato.";}
+ finally{if(request===seq)button.disabled=false;}
+});
+})();
 </script></body></html>
