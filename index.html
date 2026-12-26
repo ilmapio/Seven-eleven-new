@@ -126,9 +126,9 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 <div class="grid">
 
 <div class="card">
-<h3>ISCRIZIONE GRATUITA</h3>
+<h3>ISCRIVITI GRATIS</h3>
 <p class="price">€0</p>
-<p>Iscrizione gratuita</p>
+<form id="freeSignupForm"><label for="freeSignupEmail">Email</label><input id="freeSignupEmail" type="email" placeholder="Indirizzo email" required autocomplete="email"><label for="freeSignupPassword">Password</label><input id="freeSignupPassword" type="password" placeholder="Minimo 8 caratteri" required minlength="8" autocomplete="new-password"><button type="submit">CONFERMA EMAIL</button></form><button type="button" id="freeResendSignup">REINVIA EMAIL DI CONFERMA</button><p id="freeSignupStatus" role="status" aria-live="polite"></p><p id="freeSignupLoggedIn" hidden>Sei già registrato.</p>
 </div>
 <div class="card" id="dailySubscriptionCard"><h3>GIORNALIERO</h3><p class="price">€10</p><p>10 crediti</p><p>Durata: 24 ore. Acquistabile nuovamente dopo ogni conferma.</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a></div>
 <div class="card"><h3>MENSILE</h3><p class="price">€30</p><p>30 crediti</p><a href="https://bunq.me/MassimoFalquiMassidda0" target="_blank" rel="noopener noreferrer" class="payment-link">ABBONATI — PAGA CON BUNQ</a>
@@ -231,7 +231,7 @@ footer{text-align:center;padding:30px;border-top:1px solid #d4af37;color:#aaa}
 
 <div class="card">
 <h3>REGISTRATI</h3>
-<form id="signupForm"><input id="signupName" type="text" placeholder="Nome e cognome" required autocomplete="name"><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimo 8 caratteri)" required minlength="8" autocomplete="new-password"><button type="submit">CREA ACCOUNT</button></form><button type="button" id="resendSignup">REINVIA EMAIL DI CONFERMA</button><p id="resendStatus" role="status"></p>
+<form id="signupForm"><label for="signupEmail">Email</label><input id="signupEmail" type="email" placeholder="Email" required autocomplete="email"><label for="signupPassword">Password</label><input id="signupPassword" type="password" placeholder="Minimo 8 caratteri" required minlength="8" autocomplete="new-password"><button type="submit">CONFERMA EMAIL</button></form><button type="button" id="resendSignup">REINVIA EMAIL DI CONFERMA</button><p id="resendStatus" role="status"></p>
 </div>
 
 </div>
@@ -294,6 +294,9 @@ function renderSession(session) {
   el("profileName").value = session?.user?.user_metadata?.full_name || "";
   el("loginForm").hidden = !!session;
   el("signupForm").hidden = !!session;
+  el("freeSignupForm").hidden = !!session;
+  el("freeResendSignup").hidden = !!session;
+  el("freeSignupLoggedIn").hidden = !session;
   document.querySelectorAll("[data-protected]").forEach(node => node.hidden = !session);
   document.querySelectorAll("[data-protected-link]").forEach(node => node.hidden = !session);
 }
@@ -349,15 +352,28 @@ el("loginForm").addEventListener("submit", event => submitAuth(event, async () =
   if(error) throw error;
   el("loginForm").reset(); msg("Accesso effettuato.");
 }));
-el("signupForm").addEventListener("submit", event => submitAuth(event, async () => {
-  if(!el("signupName").value.trim())throw Error("Inserisci il nome.");
-  const {data,error} = await supabaseClient.auth.signUp({email:el("signupEmail").value.trim(),password:el("signupPassword").value,options:{data:{full_name:el("signupName").value.trim(),referrer:new URLSearchParams(location.search).get('ref')||''},emailRedirectTo:location.origin+location.pathname}});
-  if(error) throw error;
-  el("signupPassword").value=""; msg(data.session ? "Registrazione completata." : "Se la registrazione è disponibile per questo indirizzo, riceverai una email di conferma. Controlla anche lo spam.");
-}));
+function bindSignup(formId,emailId,passwordId,statusId){
+  const show=value=>{el(statusId).textContent=value;};
+  el(formId).addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=event.currentTarget.querySelector("button");
+    button.disabled=true;show("Invio email di conferma…");
+    try{
+      if(!supabaseClient)throw Error("Servizio di autenticazione non disponibile. Ricarica la pagina.");
+      const {data,error}=await supabaseClient.auth.signUp({email:el(emailId).value.trim(),password:el(passwordId).value,options:{data:{referrer:new URLSearchParams(location.search).get("ref")||""},emailRedirectTo:location.origin+location.pathname}});
+      if(error)throw error;
+      el(passwordId).value="";
+      if(data.session){show("Registrazione completata.");return;}
+      show("Controlla la tua posta (anche lo spam). Apri il link ricevuto per confermare l’email e completare la registrazione.");
+    }catch(error){show("Errore: "+error.message);}
+    finally{button.disabled=false;}
+  });
+}
+bindSignup("signupForm","signupEmail","signupPassword","authMessage");
+bindSignup("freeSignupForm","freeSignupEmail","freeSignupPassword","freeSignupStatus");
 // Existing confirmation-email button: send only after explicit user action.
-el("resendSignup").addEventListener("click", async () => {
-  const button=el("resendSignup"), input=el("signupEmail"), status=el("resendStatus");
+function bindResendSignup(buttonId,emailId,statusId){el(buttonId).addEventListener("click", async () => {
+  const button=el(buttonId), input=el(emailId), status=el(statusId);
   const email=input.value.trim();
   if(!email||!input.checkValidity()){status.textContent="Inserisci l'indirizzo email usato per la registrazione.";input.focus();return;}
   if(!supabaseClient){status.textContent="Servizio di autenticazione non disponibile. Ricarica la pagina.";return;}
@@ -372,7 +388,9 @@ el("resendSignup").addEventListener("click", async () => {
     status.textContent="Richiesta accettata. Se la conferma è ancora necessaria, controlla la posta e lo spam.";
   }catch{status.textContent="Invio non riuscito. Riprova più tardi.";}
   finally{button.disabled=false;}
-});
+});}
+bindResendSignup("resendSignup","signupEmail","resendStatus");
+bindResendSignup("freeResendSignup","freeSignupEmail","freeSignupStatus");
 if(seEmailLinkError){
   setTimeout(()=>{go("account");msg("Il collegamento email non è valido o è scaduto. Richiedi un nuovo messaggio dall'area personale.");},0);
 }else if(seEmailConfirmation && supabaseClient){
