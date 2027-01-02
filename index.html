@@ -985,4 +985,19 @@ button.addEventListener("click",async()=>{
 #luckySevenVisual:focus-visible{outline:2px solid white!important}
 #seOldBakedMusic{position:absolute;background:#010101;z-index:15;pointer-events:none}
 @media(max-width:600px){body:has(#home.route-current)>#home{overflow:visible!important;width:100%!important;max-width:100%!important;height:auto!important}#artworkInteractive{width:100%!important;max-width:100%!important;margin:0!important;height:auto!important}#seHomeDonationAmount{font-size:clamp(6px,1.72vw,12px)}#seHomeJackpotAmount{font-size:clamp(5px,1.35vw,10px)}#seHomeDoubleStatus{font-size:clamp(5px,1.02vw,9px)}}
-</style><script id="se-home-donation-mirror">(()=>{const t=document.getElementById("donationTotal"),d=document.getElementById("seHomeDonationAmount");if(!t||!d)return;const sync=()=>{d.textContent=t.textContent.trim()||"—"};sync();new MutationObserver(sync).observe(t,{childList:true,characterData:true,subtree:true});})();</script></body></html>
+</style><script id="se-home-donation-mirror">(()=>{const t=document.getElementById("donationTotal"),d=document.getElementById("seHomeDonationAmount");if(!t||!d)return;const sync=()=>{d.textContent=t.textContent.trim()||"—"};sync();new MutationObserver(sync).observe(t,{childList:true,characterData:true,subtree:true});})();</script><style id="se-portrait-clean-layout">
+@media (max-width:600px) and (orientation:portrait){
+#home{background:#edf3fa!important;color:#17283f!important}
+#artworkInteractive{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px!important;box-sizing:border-box!important;line-height:normal!important;background:#edf3fa!important}
+#artworkInteractive>#seHomeArtwork{grid-column:1/-1;border-radius:12px}
+#artworkInteractive>a.art-hotspot{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:48px;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px;border:1px solid #c8d8eb!important;border-radius:10px!important;background:#fff!important;color:#17416e!important;text-decoration:none!important;text-align:center;padding:8px!important;box-sizing:border-box!important;font:600 14px/1.3 Arial,sans-serif!important;overflow:hidden}
+#artworkInteractive>a.art-hotspot::after{content:attr(aria-label);color:inherit}
+#artworkInteractive>a.art-hotspot img{max-width:32px!important;max-height:32px!important;object-fit:contain!important;opacity:1!important}
+#artworkInteractive>a.art-hotspot[href="#account"]{background:#176b9b!important;color:white!important}
+#artworkInteractive>a.art-hotspot[href="#donations"]{background:#e2f5ee!important;color:#176044!important}
+#artworkInteractive>a.art-hotspot[target="_blank"]{background:#e7efff!important;color:#244b89!important}
+#artworkInteractive>a.art-hotspot[data-art-lang]{min-height:36px;font-size:12px!important}
+#artworkInteractive .se-home-readout,#seOldBakedMusic{display:none!important}
+#luckySevenVisual{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:48px}
+}
+</style></body></html>
